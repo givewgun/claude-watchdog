@@ -1,15 +1,17 @@
 # Claude Desktop Update & Binary Watchdog
 
-Automated post-update auditor for Windows MSIX **Claude Desktop** installations. Built in response to the December 2026 *Umber Finch* (`umber-finch.bin`) hidden device-fingerprinting controversy to detect future covert payloads, encrypted binary blobs, OS-fingerprinting probes, and suspicious new API endpoints as soon as an update lands.
+Automated update and runtime auditor for Windows MSIX **Claude Desktop** installations. Built in response to the December 2026 *Umber Finch* (`umber-finch.bin`) hidden device-fingerprinting controversy to detect future covert payloads, encrypted binary blobs, native addon spying APIs, runtime-dropped payloads, OS-fingerprinting probes, and suspicious new API endpoints as soon as an update lands.
 
-Zero third-party dependencies — Python 3.10+ stdlib and built-in Windows PowerShell only.
+Zero third-party dependencies — Python 3.10+ stdlib and built-in Windows PowerShell only. Read-only monitoring: never blocks or terminates Claude.
 
 ## What It Checks
 
-1. **Known IoCs** — Scans filenames and Electron JS bundles for known covert-telemetry signatures (`umber-finch`, `device_check_token`, `cai_glistening_summit`, etc.).
+1. **Known IoCs** — Scans filenames, Electron JS bundles, and `Claude-Data` for known covert-telemetry signatures (`umber-finch`, `device_check_token`, `cai_glistening_summit`, etc.).
 2. **New / Encrypted Binaries (Disk + ASAR)** — Parses `app.asar` and `ion-dist.asar` headers directly (without extracting) and tracks SHA-256 hashes of `.bin`, `.wasm`, `.node`, `.exe`, `.dll`, `.dat`, `.enc`, `.ps1`, `.vhdx` files against your last known-good baseline. Any newly added high-entropy blob (≥ 7.5 bits/byte, typical of AES-encrypted payloads even if renamed) triggers a **CRITICAL** alert.
-3. **New OS-Fingerprinting Probes** — Flags newly added references in `.vite/build/*.js` to antivirus, BitLocker, TPM, BIOS, or machine-GUID probing (`Get-MpComputerStatus`, `AntiVirusProduct`, `Get-BitLockerVolume`, `manage-bde`, `Win32_TPM`, `wmic csproduct`, etc.).
-4. **Normalized `/api/...` Endpoint Diff** — Normalizes minified template variables (`${...}` → `{*}`) across Electron main bundles so variable renames between builds don't cause false positives. Any new endpoint matching sensitive patterns (`device_check`, `fingerprint`, `attest`, `fraud`, `hardware_id`, `machine_id`, etc.) triggers a **HIGH** alert; benign new endpoints are logged in `reports/LATEST.md`.
+3. **Native Addon PE Import Diffing (`.node`)** — Parses the Windows PE32/PE32+ import table of `claude-native-binding.node` (and any other `.node` addons) in pure Python. Flags newly imported sensitive Windows DLLs (`tbs.dll`, `wlanapi.dll`, `setupapi.dll`, `wbemcomn.dll`, `psapi.dll`, `winhttp.dll`, etc.) or newly added sensitive OS APIs (`Tbsi_*`, `WlanEnum*`, `CreateToolhelp32Snapshot`, `SetWindowsHookEx*`, `GetAsyncKeyState`, `GetSystemFirmwareTable`, `CryptUnprotectData`, etc.) — catching new spying even when compiled directly into an existing native addon with zero new files.
+4. **Runtime Payload Monitoring (`%LOCALAPPDATA%\Claude-Data`)** — Checks `Claude-Data` on every scheduled run (even between MSIX updates) for newly dropped `.bin`, `.wasm`, `.node`, `.exe`, `.dll`, or `.enc` payloads (flagging high-entropy encrypted blobs as **CRITICAL**).
+5. **New OS-Fingerprinting Probes** — Flags newly added references in `.vite/build/*.js` to antivirus, BitLocker, TPM, BIOS, or machine-GUID probing (`Get-MpComputerStatus`, `AntiVirusProduct`, `Get-BitLockerVolume`, `manage-bde`, `Win32_TPM`, `wmic csproduct`, etc.).
+6. **Normalized `/api/...` Endpoint Diff** — Normalizes minified template variables (`${...}` → `{*}`) across Electron main bundles so variable renames between builds don't cause false positives. Any new endpoint matching sensitive patterns (`device_check`, `fingerprint`, `attest`, `fraud`, `hardware_id`, `machine_id`, etc.) triggers a **HIGH** alert; benign new endpoints are logged in `reports/LATEST.md`.
 
 ## Requirements
 
@@ -22,16 +24,17 @@ Zero third-party dependencies — Python 3.10+ stdlib and built-in Windows Power
 git clone https://github.com/givewgun/claude-watchdog.git
 cd claude-watchdog
 
-# 1. Verify all 4 threat detectors against a synthetic malicious update
+# 1. Verify all 7 threat classes against a synthetic malicious update
 python watchdog.py --self-test
 
 # 2. Scan your current Claude Desktop build and inspect reports\LATEST.md
 python watchdog.py --force
 
-# 3. Once reviewed, save your current build as the clean baseline
+# 3. Once reviewed, save your current build + runtime state as the clean baseline
 python watchdog.py --approve
 
-# 4. Install the silent background Scheduled Task (runs at logon + every 15 min)
+# 4. Install the silent background Scheduled Task
+#    (instant AppX Event ID 400 update trigger + logon + 15-min runtime check)
 powershell -ExecutionPolicy Bypass -File install-task.ps1
 ```
 
@@ -51,4 +54,4 @@ powershell -ExecutionPolicy Bypass -File install-task.ps1
 ## How Alerts Work
 
 * **Clean update (0 `CRITICAL`/`HIGH` alerts):** Writes a timestamped report to `reports/`, sends a quiet confirmation Windows Toast, and automatically advances `data/baseline.json` to the new version.
-* **Flagged update (1+ `CRITICAL`/`HIGH` alerts):** Writes a detailed report to `reports/LATEST.md`, sends an urgent Windows Toast (deduplicated once per version), and **refuses to auto-approve the baseline** until you explicitly run `python watchdog.py --approve`.
+* **Flagged update or runtime drop (1+ `CRITICAL`/`HIGH` alerts):** Writes a detailed report to `reports/LATEST.md`, sends an urgent Windows Toast (deduplicated per version + alert fingerprint), and **refuses to auto-approve the baseline** until you explicitly run `python watchdog.py --approve`.

@@ -30,12 +30,37 @@ $settings = New-ScheduledTaskSettingsSet `
     -ExecutionTimeLimit (New-TimeSpan -Minutes 5) `
     -MultipleInstances IgnoreNew
 
-Register-ScheduledTask `
-    -TaskName $taskName `
-    -Action $action `
-    -Trigger @($triggerLogon, $triggerRepeat) `
-    -Settings $settings `
-    -Description "Audits Claude Desktop MSIX updates for hidden/encrypted binaries, OS-fingerprinting probes, and suspicious new API endpoints." `
-    -Force | Out-Null
+$triggers = @($triggerLogon, $triggerRepeat)
+$hasEventTrigger = $false
 
-Write-Output "Registered scheduled task '$taskName' (runs at logon + every 15 minutes, hidden)."
+try {
+    $eventTriggerClass = Get-CimClass -ClassName MSFT_TaskEventTrigger -Namespace Root/Microsoft/Windows/TaskScheduler -ErrorAction Stop
+    $triggerAppx = New-CimInstance -CimClass $eventTriggerClass -ClientOnly
+    $triggerAppx.Enabled = $true
+    $triggerAppx.Delay = "PT5S"
+    $triggerAppx.Subscription = '<QueryList><Query Id="0" Path="Microsoft-Windows-AppXDeploymentServer/Operational"><Select Path="Microsoft-Windows-AppXDeploymentServer/Operational">*[System[(EventID=400)]]</Select></Query></QueryList>'
+
+    Register-ScheduledTask `
+        -TaskName $taskName `
+        -Action $action `
+        -Trigger @($triggerLogon, $triggerRepeat, $triggerAppx) `
+        -Settings $settings `
+        -Description "Audits Claude Desktop MSIX updates immediately on install (Event ID 400) plus logon/15-min runtime-drop checks." `
+        -Force -ErrorAction Stop | Out-Null
+    $hasEventTrigger = $true
+} catch {
+    # Fallback cleanly if non-elevated account cannot attach EventTrigger
+    Register-ScheduledTask `
+        -TaskName $taskName `
+        -Action $action `
+        -Trigger $triggers `
+        -Settings $settings `
+        -Description "Audits Claude Desktop MSIX updates and runtime drops at logon and every 15 minutes." `
+        -Force | Out-Null
+}
+
+if ($hasEventTrigger) {
+    Write-Output "Registered scheduled task '$taskName' (instant AppX Event 400 trigger + logon + 15-min runtime check, hidden)."
+} else {
+    Write-Output "Registered scheduled task '$taskName' (logon + 15-min check, hidden; run elevated to also attach instant AppX Event 400 trigger)."
+}

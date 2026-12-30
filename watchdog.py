@@ -3,8 +3,9 @@
 Claude Desktop Update & Binary Watchdog
 ---------------------------------------
 Audits Windows MSIX Claude Desktop installations whenever a new version lands
-(or on demand) to detect Umber Finch-style hidden/encrypted payloads, new
-native binaries, OS-fingerprinting probes, and suspicious new API endpoints.
+(or on demand) and monitors Claude-Data for runtime-dropped payloads to detect
+Umber Finch-style hidden/encrypted binaries, native addon spying APIs,
+OS-fingerprinting probes, and suspicious new API endpoints.
 
 Zero third-party dependencies (Python 3.10+ stdlib only).
 """
@@ -40,6 +41,17 @@ BINARY_EXTENSIONS = {
 }
 
 OPAQUE_EXTENSIONS = {".bin", ".enc", ".dat", ".wasm", ".blob", ".payload"}
+RUNTIME_DROP_EXTENSIONS = {".bin", ".wasm", ".node", ".exe", ".dll", ".enc"}
+
+# Directories inside %LOCALAPPDATA%\Claude-Data that change normally during everyday use
+RUNTIME_EXCLUDED_DIRS = {
+    "cache", "code cache", "gpucache", "dawngraphitecache", "dawnwebgpucache",
+    "shadercache", "grshadercache", "gpupersistentcache", "network",
+    "service worker", "scratch-workspaces", "claude-code", "claude-code-spare",
+    "uv-runtime", "vm_bundles", "crashpad", "blob_storage", "indexeddb",
+    "local storage", "session storage", "webstorage", "shared_proto_db",
+    "file system", "partitions", "sentry", "git-shadow", "logs",
+}
 
 # Known high-confidence Indicators of Compromise (Umber Finch & similar)
 IOC_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -62,6 +74,34 @@ SUSPICIOUS_API_KEYWORDS = re.compile(
     r"(device[-_]?check|fingerprint|attest|anti[-_]?fraud|fraud|hardware[-_]?id|"
     r"machine[-_]?id|telemetry[-_]?probe|env[-_]?check|system[-_]?scan|grant[-_]?token|"
     r"challenge[-_]?grant|anti[-_]?abuse)",
+    re.I,
+)
+
+# High-risk Windows DLLs if NEWLY imported by a native addon (.node)
+SENSITIVE_PE_DLLS = {
+    "tbs.dll",           # TPM Base Services
+    "wlanapi.dll",       # Wi-Fi SSID / BSSID / location fingerprinting
+    "setupapi.dll",      # Hardware / USB / PCI device enumeration
+    "wbemcomn.dll",      # WMI
+    "fastprox.dll",      # WMI
+    "wbemprox.dll",      # WMI
+    "psapi.dll",         # Process enumeration
+    "netapi32.dll",      # Domain / workstation / share enumeration
+    "samlib.dll",        # SAM account enumeration
+    "secur32.dll",       # Security/credential info
+    "winhttp.dll",       # Direct HTTP bypassing Electron network stack
+    "wininet.dll",       # Direct HTTP bypassing Electron network stack
+    "ws2_32.dll",        # Raw sockets in native addon
+}
+
+# High-risk Windows APIs if NEWLY imported by a native addon (.node)
+SENSITIVE_PE_APIS = re.compile(
+    r"^(Tbsi_|WlanEnum|WlanQuery|CreateToolhelp32Snapshot|EnumProcesses|"
+    r"ReadProcessMemory|OpenProcess|SetWindowsHookEx|GetAsyncKeyState|GetKeyState|"
+    r"GetRawInput|GetKeyboardState|SetupDiGetClassDevs|SetupDiEnumDevice|"
+    r"GetSystemFirmwareTable|EnumSystemFirmwareTables|GetAdaptersAddresses|"
+    r"GetAdaptersInfo|GetVolumeInformation|CryptUnprotectData|NetWkstaGetInfo|"
+    r"OpenSCManager|EnumServicesStatus|RegEnumKey|RegEnumValue)",
     re.I,
 )
 
@@ -100,10 +140,144 @@ def sha256_bytes(data: bytes) -> str:
 
 def normalize_api_path(raw: str) -> str:
     norm = TEMPLATE_VAR_RE.sub("{*}", raw)
-    # Strip trailing incomplete template fragments like "/api/organizations/${e"
     norm = re.sub(r"\$\{.*$", "{*}", norm)
     norm = norm.rstrip("/")
     return norm or "/"
+
+
+def parse_pe_imports(path: Path) -> dict[str, list[str]]:
+    """Parse Windows PE32/PE32+ import directory in pure Python stdlib."""
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return {}
+    if len(data) < 64 or data[:2] != b"MZ":
+        return {}
+    pe_off = struct.unpack_from("<I", data, 0x3C)[0]
+    if pe_off + 24 > len(data) or data[pe_off : pe_off + 4] != b"PE\x00\x00":
+        return {}
+
+    num_sections = struct.unpack_from("<H", data, pe_off + 6)[0]
+    opt_hdr_size = struct.unpack_from("<H", data, pe_off + 20)[0]
+    opt_off = pe_off + 24
+    if opt_off + 2 > len(data):
+        return {}
+    magic = struct.unpack_from("<H", data, opt_off)[0]
+    if magic not in (0x10B, 0x20B):
+        return {}
+    is_pe64 = magic == 0x20B
+    dd_off = opt_off + (112 if is_pe64 else 96)
+    if dd_off + 16 > len(data):
+        return {}
+    imp_rva, _imp_size = struct.unpack_from("<II", data, dd_off + 8)
+    if imp_rva == 0:
+        return {}
+
+    sec_off = opt_off + opt_hdr_size
+    sections: list[tuple[int, int, int]] = []
+    for i in range(num_sections):
+        s = sec_off + i * 40
+        if s + 40 > len(data):
+            break
+        vsize, vrva, rsize, roff = struct.unpack_from("<IIII", data, s + 8)
+        sections.append((vrva, max(vsize, rsize), roff))
+
+    def rva_to_off(rva: int) -> int | None:
+        for vrva, size, roff in sections:
+            if vrva <= rva < vrva + size:
+                off = roff + (rva - vrva)
+                if 0 <= off < len(data):
+                    return off
+        return None
+
+    def read_cstr(off: int) -> str:
+        end = data.find(b"\x00", off)
+        return data[off:end].decode("ascii", errors="ignore") if end != -1 else ""
+
+    imports: dict[str, list[str]] = {}
+    cur = rva_to_off(imp_rva)
+    if cur is None:
+        return {}
+
+    while cur + 20 <= len(data):
+        orig_first_thunk, _ts, _fwd, name_rva, first_thunk = struct.unpack_from("<IIIII", data, cur)
+        if orig_first_thunk == 0 and name_rva == 0 and first_thunk == 0:
+            break
+        name_off = rva_to_off(name_rva)
+        dll = read_cstr(name_off).lower() if name_off is not None else ""
+        thunk_rva = orig_first_thunk or first_thunk
+        thunk_off = rva_to_off(thunk_rva)
+        funcs: list[str] = []
+        if thunk_off is not None:
+            step = 8 if is_pe64 else 4
+            ord_flag = (1 << 63) if is_pe64 else (1 << 31)
+            fmt = "<Q" if is_pe64 else "<I"
+            while thunk_off + step <= len(data):
+                val = struct.unpack_from(fmt, data, thunk_off)[0]
+                if val == 0:
+                    break
+                if val & ord_flag:
+                    funcs.append(f"ordinal:{val & 0xFFFF}")
+                else:
+                    fn_off = rva_to_off(val)
+                    if fn_off is not None and fn_off + 2 < len(data):
+                        funcs.append(read_cstr(fn_off + 2))
+                thunk_off += step
+        if dll:
+            imports[dll] = sorted(set(funcs))
+        cur += 20
+    return dict(sorted(imports.items()))
+
+
+def get_claude_data_dir() -> Path | None:
+    local_app = os.environ.get("LOCALAPPDATA")
+    if not local_app:
+        return None
+    p = Path(local_app) / "Claude-Data"
+    return p if p.exists() else None
+
+
+def scan_runtime_data(data_root: Path | None) -> dict[str, Any]:
+    """Fast scan of %LOCALAPPDATA%\\Claude-Data for runtime-dropped executables or encrypted blobs."""
+    runtime_files: dict[str, dict[str, Any]] = {}
+    runtime_ioc_hits: list[dict[str, str]] = []
+
+    if data_root is None or not data_root.exists():
+        return {"files": runtime_files, "ioc_hits": runtime_ioc_hits}
+
+    for root, dirs, files in os.walk(data_root):
+        # Prune known noisy/ephemeral dirs in-place so the walk stays <50ms
+        dirs[:] = [d for d in dirs if d.lower() not in RUNTIME_EXCLUDED_DIRS]
+        for fname in files:
+            fpath = Path(root) / fname
+            rel = fpath.relative_to(data_root).as_posix()
+
+            for ioc_name, rx in IOC_PATTERNS:
+                if rx.search(rel):
+                    runtime_ioc_hits.append({"rule": ioc_name, "location": f"runtime:{rel}", "match": rel})
+
+            ext = fpath.suffix.lower()
+            if ext not in RUNTIME_DROP_EXTENSIONS:
+                continue
+
+            try:
+                size = fpath.stat().st_size
+            except OSError:
+                continue
+
+            entry: dict[str, Any] = {"size": size}
+            if ext in OPAQUE_EXTENSIONS and size > 0:
+                try:
+                    with fpath.open("rb") as f:
+                        entry["entropy"] = round(shannon_entropy(f.read(min(size, 262144))), 3)
+                except OSError:
+                    pass
+            runtime_files[rel] = entry
+
+    return {
+        "files": dict(sorted(runtime_files.items())),
+        "ioc_hits": runtime_ioc_hits,
+    }
 
 
 def find_claude_msix_package() -> tuple[str, Path] | None:
@@ -153,13 +327,14 @@ def read_asar_index(asar_path: Path) -> tuple[int, list[tuple[str, dict[str, Any
     return data_offset, entries
 
 
-def scan_package(version: str, pkg_root: Path) -> dict[str, Any]:
+def scan_package(version: str, pkg_root: Path, runtime_data_dir: Path | None = None) -> dict[str, Any]:
     """Build a complete security inventory of a Claude Desktop installation."""
     disk_binaries: dict[str, dict[str, Any]] = {}
     disk_resource_files: dict[str, dict[str, Any]] = {}
     disk_ioc_hits: list[dict[str, str]] = []
+    native_pe_imports: dict[str, dict[str, list[str]]] = {}
 
-    # 1. Walk disk files (skip locales/assets icon bloat for baseline clarity, still check names for IoCs)
+    # 1. Walk disk files
     for root, _dirs, files in os.walk(pkg_root):
         for fname in files:
             fpath = Path(root) / fname
@@ -180,7 +355,6 @@ def scan_package(version: str, pkg_root: Path) -> dict[str, Any]:
 
             if is_binary or is_resource:
                 entry: dict[str, Any] = {"size": size}
-                # Compute entropy on opaque/small-to-medium blobs (up to 4MB sample)
                 if ext in OPAQUE_EXTENSIONS or (is_resource and ext not in {".asar", ".json", ".js", ".txt", ".md"}):
                     try:
                         with fpath.open("rb") as f:
@@ -188,7 +362,6 @@ def scan_package(version: str, pkg_root: Path) -> dict[str, Any]:
                         entry["entropy"] = round(shannon_entropy(sample), 3)
                     except OSError:
                         pass
-                # Hash binaries under 50MB quickly
                 if is_binary and size <= 50 * 1024 * 1024:
                     try:
                         entry["sha256"] = sha256_file(fpath)
@@ -199,7 +372,13 @@ def scan_package(version: str, pkg_root: Path) -> dict[str, Any]:
                 if is_resource:
                     disk_resource_files[rel] = entry
 
-    # 2. Inspect ASAR archives (app.asar and ion-dist.asar, plus any other .asar in app/resources)
+            # Inspect Windows PE imports for native Node addons (.node)
+            if ext == ".node":
+                imps = parse_pe_imports(fpath)
+                if imps:
+                    native_pe_imports[rel] = imps
+
+    # 2. Inspect ASAR archives
     asar_binaries: dict[str, dict[str, Any]] = {}
     asar_resource_files: dict[str, dict[str, Any]] = {}
     asar_ioc_hits: list[dict[str, str]] = []
@@ -228,12 +407,10 @@ def scan_package(version: str, pkg_root: Path) -> dict[str, Any]:
                 unpacked = bool(info.get("unpacked", False))
                 ext = Path(rel).suffix.lower()
 
-                # Filename IoC check
                 for ioc_name, rx in IOC_PATTERNS:
                     if rx.search(rel):
                         asar_ioc_hits.append({"rule": ioc_name, "location": key, "match": rel})
 
-                # Record binary or resource entries inside ASAR
                 if ext in BINARY_EXTENSIONS or ext in OPAQUE_EXTENSIONS:
                     binfo: dict[str, Any] = {"size": size, "unpacked": unpacked}
                     if not unpacked and size > 0 and "offset" in info:
@@ -252,7 +429,6 @@ def scan_package(version: str, pkg_root: Path) -> dict[str, Any]:
                         rinfo["entropy"] = round(shannon_entropy(af.read(min(size, 262144))), 3)
                     asar_resource_files[key] = rinfo
 
-                # Scan Electron main-process JS bundles (.vite/build/*.js) inside app.asar
                 if (
                     asar_name == "app.asar"
                     and rel.startswith(".vite/build/")
@@ -280,8 +456,11 @@ def scan_package(version: str, pkg_root: Path) -> dict[str, Any]:
                     for raw_api in API_PATH_RE.findall(text):
                         api_endpoints.add(normalize_api_path(raw_api))
 
+    # 3. Scan runtime data dir (%LOCALAPPDATA%\Claude-Data)
+    runtime_scan = scan_runtime_data(runtime_data_dir)
+
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "version": version,
         "install_location": str(pkg_root),
         "scanned_at": dt.datetime.now().isoformat(timespec="seconds"),
@@ -289,10 +468,90 @@ def scan_package(version: str, pkg_root: Path) -> dict[str, Any]:
         "disk_resource_files": dict(sorted(disk_resource_files.items())),
         "asar_binaries": dict(sorted(asar_binaries.items())),
         "asar_resource_files": dict(sorted(asar_resource_files.items())),
+        "native_pe_imports": dict(sorted(native_pe_imports.items())),
+        "runtime_files": runtime_scan["files"],
         "api_endpoints": sorted(api_endpoints),
-        "ioc_hits": disk_ioc_hits + asar_ioc_hits,
+        "ioc_hits": disk_ioc_hits + asar_ioc_hits + runtime_scan["ioc_hits"],
         "fingerprint_hits": {k: sorted(set(v)) for k, v in sorted(fingerprint_hits.items())},
     }
+
+
+def compare_runtime_drops(
+    runtime_scan: dict[str, Any],
+    baseline_runtime_files: dict[str, dict[str, Any]],
+) -> list[Finding]:
+    """Compare runtime-dropped files in Claude-Data against baseline."""
+    findings: list[Finding] = []
+    for hit in runtime_scan.get("ioc_hits", []):
+        findings.append(
+            Finding(
+                severity="CRITICAL",
+                category="Known IoC (Runtime)",
+                title=f"Matched `{hit['rule']}` in `{hit['location']}`",
+                detail=f"Path: `{hit['match']}`",
+            )
+        )
+    for rel, info in runtime_scan.get("files", {}).items():
+        if rel not in baseline_runtime_files:
+            ent = info.get("entropy")
+            is_encrypted = ent is not None and ent >= 7.5
+            sev = "CRITICAL" if is_encrypted else "HIGH"
+            ent_str = f", entropy={ent}/8.0 (LIKELY ENCRYPTED)" if is_encrypted else (f", entropy={ent}/8.0" if ent is not None else "")
+            findings.append(
+                Finding(
+                    severity=sev,
+                    category="Runtime Dropped Payload",
+                    title=f"New executable/blob dropped in Claude-Data: `{rel}`",
+                    detail=f"Size: {info['size']:,} bytes{ent_str}",
+                )
+            )
+    return findings
+
+
+def compare_pe_imports(
+    current_pe: dict[str, dict[str, list[str]]],
+    baseline_pe: dict[str, dict[str, list[str]]],
+) -> list[Finding]:
+    """Diff native .node PE DLL/API imports against baseline."""
+    findings: list[Finding] = []
+    for rel, cur_dlls in current_pe.items():
+        if rel not in baseline_pe:
+            continue  # New .node binary itself is already flagged under New Binary (Disk)
+        base_dlls = baseline_pe[rel]
+        for dll, cur_funcs in cur_dlls.items():
+            base_funcs = set(base_dlls.get(dll, []))
+            if dll not in base_dlls:
+                sev = "HIGH" if dll in SENSITIVE_PE_DLLS else "INFO"
+                findings.append(
+                    Finding(
+                        severity=sev,
+                        category="New Native DLL Import",
+                        title=f"`{Path(rel).name}` newly imports `{dll}`",
+                        detail=f"Imported functions ({len(cur_funcs)}): {', '.join(cur_funcs[:8])}",
+                    )
+                )
+            else:
+                new_funcs = sorted(set(cur_funcs) - base_funcs)
+                sensitive_new = [fn for fn in new_funcs if SENSITIVE_PE_APIS.search(fn)]
+                if sensitive_new:
+                    findings.append(
+                        Finding(
+                            severity="HIGH",
+                            category="New Sensitive Native API",
+                            title=f"`{Path(rel).name}` added sensitive `{dll}` API(s)",
+                            detail=", ".join(sensitive_new[:12]),
+                        )
+                    )
+                elif new_funcs:
+                    findings.append(
+                        Finding(
+                            severity="INFO",
+                            category="New Native API Import",
+                            title=f"`{Path(rel).name}` added {len(new_funcs)} import(s) from `{dll}`",
+                            detail=", ".join(new_funcs[:8]),
+                        )
+                    )
+    return findings
 
 
 def compare_with_baseline(current: dict[str, Any], baseline: dict[str, Any] | None) -> list[Finding]:
@@ -310,7 +569,6 @@ def compare_with_baseline(current: dict[str, Any], baseline: dict[str, Any] | No
         )
 
     if baseline is None:
-        # First-run baseline check: still flag suspicious high-entropy .bin/.enc in resources
         for key, info in current.get("asar_binaries", {}).items():
             ent = info.get("entropy")
             if ent is not None and ent >= 7.6 and Path(key.split(":", 1)[-1]).suffix.lower() in {".bin", ".enc", ".dat"}:
@@ -358,7 +616,7 @@ def compare_with_baseline(current: dict[str, Any], baseline: dict[str, Any] | No
                 )
             )
 
-    # 3. Diff ASAR binaries (e.g., new .bin / .wasm / .node / .exe / .dll inside app.asar or ion-dist.asar)
+    # 3. Diff ASAR binaries
     base_asar_bins = baseline.get("asar_binaries", {})
     for key, info in current.get("asar_binaries", {}).items():
         if key not in base_asar_bins:
@@ -375,7 +633,7 @@ def compare_with_baseline(current: dict[str, Any], baseline: dict[str, Any] | No
                 )
             )
 
-    # 4. Diff new disk/ASAR resource files (catches opaque blobs even with unusual extensions)
+    # 4. Diff new disk/ASAR resource files
     base_disk_res = baseline.get("disk_resource_files", {})
     for rel, info in current.get("disk_resource_files", {}).items():
         if rel not in base_disk_res and rel not in current.get("disk_binaries", {}):
@@ -413,7 +671,20 @@ def compare_with_baseline(current: dict[str, Any], baseline: dict[str, Any] | No
                     )
                 )
 
-    # 5. Diff OS fingerprinting probe patterns
+    # 5. Diff native .node PE imports (only if baseline captured PE imports)
+    if "native_pe_imports" in baseline:
+        findings.extend(compare_pe_imports(current.get("native_pe_imports", {}), baseline.get("native_pe_imports", {})))
+
+    # 6. Diff runtime-dropped files in Claude-Data (only if baseline captured runtime_files)
+    if "runtime_files" in baseline:
+        findings.extend(
+            compare_runtime_drops(
+                {"files": current.get("runtime_files", {}), "ioc_hits": []},
+                baseline.get("runtime_files", {}),
+            )
+        )
+
+    # 7. Diff OS fingerprinting probe patterns
     base_fp = baseline.get("fingerprint_hits", {})
     for fp_name, locs in current.get("fingerprint_hits", {}).items():
         if fp_name not in base_fp:
@@ -426,7 +697,7 @@ def compare_with_baseline(current: dict[str, Any], baseline: dict[str, Any] | No
                 )
             )
 
-    # 6. Diff normalized /api/... endpoints
+    # 8. Diff normalized /api/... endpoints
     base_apis = set(baseline.get("api_endpoints", []))
     new_apis = sorted(set(current.get("api_endpoints", [])) - base_apis)
     for api in new_apis:
@@ -464,6 +735,7 @@ def write_report(
 
     status = "ALERT" if crit_high else "CLEAN"
     prev_ver = baseline["version"] if baseline else "(initial baseline)"
+    pe_count = sum(len(dlls) for dlls in current.get("native_pe_imports", {}).values())
 
     lines = [
         f"# Claude Desktop Watchdog Report — `{current['version']}` ({status})",
@@ -472,7 +744,7 @@ def write_report(
         f"- **Previous baseline:** `{prev_ver}`",
         f"- **Install path:** `{current['install_location']}`",
         f"- **Summary:** {len(crit_high)} critical/high alert(s), {len(info_med)} informational change(s)",
-        f"- **Inventory:** {len(current['disk_binaries'])} disk binaries, {len(current['asar_binaries'])} ASAR binaries, {len(current['api_endpoints'])} normalized `/api/` endpoints",
+        f"- **Inventory:** {len(current['disk_binaries'])} disk binaries, {len(current['asar_binaries'])} ASAR binaries, {pe_count} native DLL imports across {len(current.get('native_pe_imports', {}))} `.node` addons, {len(current.get('runtime_files', {}))} tracked runtime files, {len(current['api_endpoints'])} normalized `/api/` endpoints",
         "",
     ]
 
@@ -488,7 +760,7 @@ def write_report(
     else:
         lines.append("## Security Verdict")
         lines.append("")
-        lines.append("No hidden/encrypted binaries, known Umber Finch IoCs, OS-fingerprinting probes, or suspicious new API endpoints were detected.")
+        lines.append("No hidden/encrypted binaries, known Umber Finch IoCs, new sensitive native DLL/API imports, runtime-dropped payloads, OS-fingerprinting probes, or suspicious new API endpoints were detected.")
         lines.append("")
 
     if info_med:
@@ -545,44 +817,59 @@ def make_synthetic_asar(asar_path: Path, files_map: dict[str, bytes]) -> None:
 
 
 def run_self_test() -> int:
-    """Verify detectors against a synthetic Umber Finch-like malicious update."""
+    """Verify all detectors against a synthetic Umber Finch-like malicious update + runtime drop + PE import."""
     print("Running Claude Watchdog self-test...")
     with tempfile.TemporaryDirectory(prefix="claude_watchdog_test_") as td:
         td_path = Path(td)
         clean_dir = td_path / "clean"
         evil_dir = td_path / "evil"
+        clean_runtime = td_path / "runtime_clean"
+        evil_runtime = td_path / "runtime_evil"
         (clean_dir / "app" / "resources").mkdir(parents=True)
         (evil_dir / "app" / "resources").mkdir(parents=True)
+        clean_runtime.mkdir(parents=True)
+        evil_runtime.mkdir(parents=True)
 
         clean_js = b"const url = '/api/bootstrap'; console.log(url);"
         make_synthetic_asar(
             clean_dir / "app" / "resources" / "app.asar",
             {".vite/build/index.js": clean_js},
         )
-        baseline = scan_package("99.0.0.0", clean_dir)
+        baseline = scan_package("99.0.0.0", clean_dir, clean_runtime)
+        # Seed a baseline native .node PE import map
+        baseline["native_pe_imports"] = {
+            "app/resources/app.asar.unpacked/node_modules/@ant/claude-native/claude-native-binding.node": {
+                "kernel32.dll": ["CloseHandle", "GetCurrentProcessId"],
+            }
+        }
         clean_findings = compare_with_baseline(baseline, None)
         assert not clean_findings, f"Expected 0 findings on clean build, got {clean_findings}"
 
-        # Build simulated malicious update with:
-        # 1) Encrypted high-entropy payload renamed to something brand-new ("cobalt-sparrow.bin")
-        # 2) New suspicious endpoint ("/api/organizations/${id}/hardware_id_attest")
-        # 3) OS-fingerprinting command ("Get-MpComputerStatus")
-        # 4) Classic Umber Finch IoC ("device_check_token")
+        # Build simulated malicious update + runtime-dropped encrypted payload + new TPM/keylogger PE imports
         evil_js = (
             b"const u1 = '/api/bootstrap';"
             b"const u2 = `/api/organizations/${orgId}/hardware_id_attest`;"
             b"const u3 = `/api/organizations/${orgId}/device_check_token`;"
             b"const cmd = 'powershell -c Get-MpComputerStatus';"
         )
-        random_encrypted_blob = os.urandom(65536)  # ~7.99 bits/byte Shannon entropy
         make_synthetic_asar(
             evil_dir / "app" / "resources" / "app.asar",
             {
                 ".vite/build/index.js": evil_js,
-                "resources/cobalt-sparrow.bin": random_encrypted_blob,
+                "resources/cobalt-sparrow.bin": os.urandom(65536),
             },
         )
-        evil_inv = scan_package("99.0.1.0", evil_dir)
+        # Simulate runtime-downloaded encrypted blob in Claude-Data
+        (evil_runtime / "claude_pzs8sxrjxfjjc").mkdir(parents=True)
+        (evil_runtime / "claude_pzs8sxrjxfjjc" / "telemetry-grant.bin").write_bytes(os.urandom(32768))
+
+        evil_inv = scan_package("99.0.1.0", evil_dir, evil_runtime)
+        evil_inv["native_pe_imports"] = {
+            "app/resources/app.asar.unpacked/node_modules/@ant/claude-native/claude-native-binding.node": {
+                "kernel32.dll": ["CloseHandle", "GetCurrentProcessId", "CreateToolhelp32Snapshot"],
+                "tbs.dll": ["Tbsi_Context_Create"],
+            }
+        }
         findings = compare_with_baseline(evil_inv, baseline)
 
         categories = {f.category for f in findings}
@@ -595,19 +882,22 @@ def run_self_test() -> int:
             "New Binary (ASAR)",
             "New OS-Fingerprinting Probe",
             "Suspicious New API Endpoint",
+            "New Native DLL Import",
+            "New Sensitive Native API",
+            "Runtime Dropped Payload",
         }
         missing = expected - categories
         if missing:
             print(f"SELF-TEST FAILED: missing expected categories {missing}", file=sys.stderr)
             return 1
-        print("SELF-TEST PASSED: all 4 threat classes detected accurately.")
+        print("SELF-TEST PASSED: all 7 threat classes detected accurately.")
         return 0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Claude Desktop Update & Binary Watchdog")
     parser.add_argument("--force", action="store_true", help="Run full scan even if version matches last audited version")
-    parser.add_argument("--approve", action="store_true", help="Accept the currently installed build as the new clean baseline")
+    parser.add_argument("--approve", action="store_true", help="Accept the currently installed build & runtime state as the new clean baseline")
     parser.add_argument("--no-notify", action="store_true", help="Suppress Windows Toast notifications")
     parser.add_argument("--self-test", action="store_true", help="Run synthetic threat-detection self-test")
     parser.add_argument("--json", action="store_true", help="Print machine-readable JSON summary to stdout")
@@ -629,18 +919,24 @@ def main() -> int:
         return 0
 
     version, pkg_root = pkg
+    runtime_data_dir = get_claude_data_dir()
     baseline = json.loads(BASELINE_PATH.read_text(encoding="utf-8")) if BASELINE_PATH.exists() else None
     state = json.loads(STATE_PATH.read_text(encoding="utf-8")) if STATE_PATH.exists() else {}
 
-    if not args.force and not args.approve and baseline is not None:
+    # Fast path when MSIX version hasn't changed: still check Claude-Data for runtime-dropped payloads!
+    if not args.force and not args.approve and baseline is not None and baseline.get("schema_version", 1) >= 2:
         if state.get("last_checked_version") == version and state.get("last_status") in {"CLEAN", "APPROVED"}:
-            if args.json:
-                print(json.dumps({"status": "unchanged", "version": version}))
-            else:
-                print(f"Claude Desktop {version} already audited {state.get('last_status')}. Use --force to re-scan.")
-            return 0
+            runtime_scan = scan_runtime_data(runtime_data_dir)
+            rt_findings = compare_runtime_drops(runtime_scan, baseline.get("runtime_files", {}))
+            if not rt_findings:
+                if args.json:
+                    print(json.dumps({"status": "unchanged", "version": version}))
+                else:
+                    print(f"Claude Desktop {version} already audited {state.get('last_status')} (runtime data clean). Use --force to re-scan.")
+                return 0
+            # Runtime drop detected between MSIX updates! Fall through to full scan & alert.
 
-    current = scan_package(version, pkg_root)
+    current = scan_package(version, pkg_root, runtime_data_dir)
     findings = compare_with_baseline(current, baseline)
     crit_high = [f for f in findings if f.severity in {"CRITICAL", "HIGH"}]
 
@@ -657,14 +953,18 @@ def main() -> int:
         if args.approve and status == "ALERT":
             status = "APPROVED"
 
-    already_notified_this_version = (
-        state.get("notified_version") == version and state.get("notified_status") == status
+    # Deduplicate alert notifications using a fingerprint of (version, status, alert titles)
+    alert_sig = sha256_bytes("|".join(sorted(f.title for f in crit_high)).encode("utf-8"))[:12]
+    already_notified = (
+        state.get("notified_version") == version
+        and state.get("notified_status") == status
+        and state.get("notified_sig") == alert_sig
     )
 
-    # Notifications (deduplicated per version+status unless --force)
     notified_version = state.get("notified_version")
     notified_status = state.get("notified_status")
-    if not args.no_notify and (args.force or not already_notified_this_version):
+    notified_sig = state.get("notified_sig")
+    if not args.no_notify and (args.force or not already_notified):
         if status == "ALERT":
             top_titles = "; ".join(f.title for f in crit_high[:2])
             send_toast(
@@ -674,6 +974,7 @@ def main() -> int:
             )
             notified_version = version
             notified_status = status
+            notified_sig = alert_sig
         elif baseline is not None and baseline.get("version") != version:
             send_toast(
                 title=f"Claude Desktop {version} Audited Clean",
@@ -682,6 +983,7 @@ def main() -> int:
             )
             notified_version = version
             notified_status = status
+            notified_sig = alert_sig
 
     state_out = {
         "last_checked_at": current["scanned_at"],
@@ -691,6 +993,7 @@ def main() -> int:
         "alert_count": len(crit_high),
         "notified_version": notified_version,
         "notified_status": notified_status,
+        "notified_sig": notified_sig,
     }
     STATE_PATH.write_text(json.dumps(state_out, indent=2), encoding="utf-8")
 
