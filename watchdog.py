@@ -1029,13 +1029,125 @@ def list_reference_baselines() -> int:
     return 0
 
 
+def run_self_update() -> int:
+    """Safely update claude-watchdog via git pull --ff-only and refresh the scheduled task if installed."""
+    if not (SCRIPT_DIR / ".git").exists():
+        print(
+            "This copy of claude-watchdog is not a git clone (no .git directory). "
+            "Re-clone from https://github.com/givewgun/claude-watchdog to enable --update.",
+            file=sys.stderr,
+        )
+        return 1
+
+    def git(*git_args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            ["git", *git_args],
+            cwd=str(SCRIPT_DIR),
+            capture_output=True,
+            text=True,
+            timeout=30,
+            creationflags=NO_WINDOW_FLAGS,
+        )
+
+    # Refuse to clobber local edits to tracked files
+    dirty = git("status", "--porcelain", "--untracked-files=no")
+    if dirty.returncode != 0:
+        print(f"git status failed: {dirty.stderr.strip()}", file=sys.stderr)
+        return 1
+    if dirty.stdout.strip():
+        print(
+            "Refusing to update: you have uncommitted changes to tracked files:\n"
+            + dirty.stdout.strip()
+            + "\nCommit or stash them first, then re-run --update.",
+            file=sys.stderr,
+        )
+        return 1
+
+    before_sha = git("rev-parse", "--short", "HEAD").stdout.strip()
+    print(f"Current version: {before_sha}")
+    print("Fetching updates from origin...")
+    fetch = git("fetch", "origin")
+    if fetch.returncode != 0:
+        print(f"git fetch failed: {fetch.stderr.strip()}", file=sys.stderr)
+        return 1
+
+    pull = git("pull", "--ff-only")
+    if pull.returncode != 0:
+        print(f"git pull --ff-only failed:\n{pull.stderr.strip()}", file=sys.stderr)
+        return 1
+
+    after_sha = git("rev-parse", "--short", "HEAD").stdout.strip()
+    if before_sha == after_sha:
+        print(f"Already up to date ({after_sha}). Local data/ and reports/ untouched.")
+    else:
+        print(f"Updated claude-watchdog: {before_sha} -> {after_sha} (local data/ and reports/ preserved).")
+        log_out = git("log", "--oneline", f"{before_sha}..{after_sha}").stdout.strip()
+        if log_out:
+            print("Changes pulled:")
+            for line in log_out.splitlines():
+                print(f"  - {line}")
+
+    # Refresh the Windows Scheduled Task if already installed (preserving Disabled state if paused)
+    task_check = subprocess.run(
+        [
+            "powershell", "-NoProfile", "-NonInteractive", "-Command",
+            "$t = Get-ScheduledTask -TaskName 'ClaudeDesktopWatchdog' -ErrorAction SilentlyContinue; if ($t) { $t.State }",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        creationflags=NO_WINDOW_FLAGS,
+    )
+    task_state = task_check.stdout.strip()
+    install_ps1 = SCRIPT_DIR / "install-task.ps1"
+    if task_state and install_ps1.exists():
+        print(f"Refreshing installed scheduled task 'ClaudeDesktopWatchdog' (was {task_state})...")
+        reinstall = subprocess.run(
+            [
+                "powershell", "-NoProfile", "-NonInteractive",
+                "-ExecutionPolicy", "Bypass", "-File", str(install_ps1),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            creationflags=NO_WINDOW_FLAGS,
+        )
+        if reinstall.returncode != 0:
+            print(f"Warning: failed to refresh scheduled task: {reinstall.stderr.strip()}", file=sys.stderr)
+        else:
+            print("  " + reinstall.stdout.strip())
+            if task_state.lower() == "disabled":
+                subprocess.run(
+                    [
+                        "powershell", "-NoProfile", "-NonInteractive", "-Command",
+                        "Disable-ScheduledTask -TaskName 'ClaudeDesktopWatchdog' | Out-Null",
+                    ],
+                    capture_output=True,
+                    text=True,
+                    timeout=15,
+                    creationflags=NO_WINDOW_FLAGS,
+                )
+                print("  Preserved paused (Disabled) task state.")
+
+    # Verify the updated script on disk passes all threat detectors
+    print("Running self-test on updated watchdog...")
+    test_res = subprocess.run(
+        [sys.executable, str(SCRIPT_DIR / "watchdog.py"), "--self-test"],
+        cwd=str(SCRIPT_DIR),
+        timeout=30,
+    )
+    return test_res.returncode
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Claude Desktop Update & Binary Watchdog")
     parser.add_argument("--force", action="store_true", help="Run full scan even if version matches last audited version")
     parser.add_argument("--approve", action="store_true", help="Accept the currently installed build & runtime state as the new clean baseline")
     parser.add_argument("--baseline", metavar="VERSION_OR_PATH", help="Optional reference baseline version (from baselines/) or JSON file path to compare against")
+    parser.add_argument("--use-baseline", metavar="VERSION_OR_PATH", help="Switch your active local baseline (data/baseline.json) to a chosen reference version or JSON file")
     parser.add_argument("--list-baselines", action="store_true", help="List available reference baselines in baselines/")
     parser.add_argument("--export-baseline", nargs="?", const="", metavar="OUTPUT_PATH", help="Export a sanitized, shareable reference baseline of the installed Claude build")
+    parser.add_argument("--update", action="store_true", help="Update claude-watchdog from GitHub (fast-forward pull, refreshes installed scheduled task, preserves data/ and reports/)")
     parser.add_argument("--no-notify", action="store_true", help="Suppress Windows Toast notifications")
     parser.add_argument("--self-test", action="store_true", help="Run synthetic threat-detection self-test")
     parser.add_argument("--json", action="store_true", help="Print machine-readable JSON summary to stdout")
@@ -1045,11 +1157,39 @@ def main() -> int:
     if args.self_test:
         return run_self_test()
 
+    if args.update:
+        return run_self_update()
+
     if args.list_baselines:
         return list_reference_baselines()
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    if args.use_baseline:
+        try:
+            ref_path = resolve_baseline_arg(args.use_baseline)
+        except FileNotFoundError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        ref_data = json.loads(ref_path.read_text(encoding="utf-8"))
+        # Preserve current local runtime_files so existing extensions do not false-alarm
+        runtime_data_dir = get_claude_data_dir()
+        if "runtime_files" not in ref_data:
+            ref_data["runtime_files"] = scan_runtime_data(runtime_data_dir)["files"]
+        BASELINE_PATH.write_text(json.dumps(ref_data, indent=2), encoding="utf-8")
+        # Clear cached version status so the next scan diffs against the newly selected baseline
+        if STATE_PATH.exists():
+            try:
+                st = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+            except Exception:
+                st = {}
+            st["last_checked_version"] = None
+            st["last_status"] = None
+            STATE_PATH.write_text(json.dumps(st, indent=2), encoding="utf-8")
+        print(f"Switched active local baseline ({BASELINE_PATH}) to version {ref_data.get('version', ref_path.stem)} from {ref_path}.")
+        print("Run `python watchdog.py --force` to audit your installed Claude build against this baseline now.")
+        return 0
 
     pkg = find_claude_msix_package()
     if pkg is None:

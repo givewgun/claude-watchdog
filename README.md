@@ -48,17 +48,32 @@ By default, the watchdog diffs future updates against whatever build you approve
 # List shipped/local reference baselines in baselines/
 python watchdog.py --list-baselines
 
-# Compare your currently installed Claude build against a chosen reference version
+# Compare your currently installed Claude build against a chosen reference version (read-only)
 python watchdog.py --baseline 20.10192.1.0
 
-# Or compare against any custom baseline JSON file
+# Or switch your active local baseline (data/baseline.json) to a chosen version even after install
+python watchdog.py --use-baseline 20.10192.1.0
+python watchdog.py --force
+
+# Or point either flag to any custom baseline JSON file
 python watchdog.py --baseline path\to\my-reference.json
 
 # Export a sanitized reference baseline of your currently installed Claude version
 python watchdog.py --export-baseline
 ```
 
-Comparing with `--baseline` is read-only against your local baseline (it will not overwrite `data/baseline.json` unless you also pass `--approve`).
+Comparing with `--baseline` is read-only against your local baseline (it will not overwrite `data/baseline.json` unless you also pass `--approve`). Using `--use-baseline` switches your active baseline while preserving your local `Claude-Data` runtime snapshot.
+
+## Update `claude-watchdog` (Even While Installed)
+
+Pull the latest rules, fixes, and reference baselines from GitHub without losing your local `data/` baseline or `reports/`:
+
+```powershell
+python watchdog.py --update
+# or: powershell -ExecutionPolicy Bypass -File update.ps1
+```
+
+This runs a safe `git pull --ff-only` (refuses to overwrite uncommitted tracked edits), automatically refreshes the `ClaudeDesktopWatchdog` Scheduled Task if it is already installed (preserving paused/disabled state), and runs `--self-test` on the updated code.
 
 ## Start / Run Now
 
