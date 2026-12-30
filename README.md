@@ -126,7 +126,16 @@ cd ..
 Remove-Item -Recurse -Force claude-watchdog
 ```
 
-## How Alerts Work
+## How Alerts & Baseline Updates Work
 
-* **Clean update (0 `CRITICAL`/`HIGH` alerts):** Writes a timestamped report to `reports/`, sends a quiet confirmation Windows Toast, and automatically advances `data/baseline.json` to the new version.
-* **Flagged update or runtime drop (1+ `CRITICAL`/`HIGH` alerts):** Writes a detailed report to `reports/LATEST.md`, sends an urgent Windows Toast (deduplicated per version + alert fingerprint), and **refuses to auto-approve the baseline** until you explicitly run `python watchdog.py --approve`.
+When **Claude Desktop** updates on your machine:
+
+* **Clean update (0 `CRITICAL`/`HIGH` alerts):** Writes a timestamped report to `reports/`, sends a quiet confirmation Windows Toast, and **automatically advances `data/baseline.json`** to the new Claude version — nothing to do.
+* **Flagged update or runtime drop (1+ `CRITICAL`/`HIGH` alerts):** Writes a detailed report to `reports/LATEST.md`, sends an urgent Windows Toast (deduplicated per version + alert fingerprint), and **refuses to auto-approve `data/baseline.json`**. After reviewing `reports/LATEST.md`, if you decide the new Claude version is safe, update your local baseline with:
+  ```powershell
+  python watchdog.py --approve
+  ```
+* **Exporting the new version as a shareable reference baseline (optional):** If you also want to save a privacy-sanitized snapshot of your newly installed Claude version into `baselines\<version>.json` (no personal paths or `Claude-Data` files):
+  ```powershell
+  python watchdog.py --export-baseline
+  ```
