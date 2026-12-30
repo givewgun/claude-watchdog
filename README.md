@@ -2,7 +2,7 @@
 
 Automated update and runtime auditor for Windows MSIX **Claude Desktop** installations. Built in response to the December 2026 *Umber Finch* (`umber-finch.bin`) hidden device-fingerprinting controversy to detect future covert payloads, encrypted binary blobs, native addon spying APIs, runtime-dropped payloads, OS-fingerprinting probes, and suspicious new API endpoints as soon as an update lands.
 
-Zero third-party dependencies — Python 3.10+ stdlib and built-in Windows PowerShell only. Read-only monitoring: never blocks or terminates Claude.
+Zero third-party dependencies — Python 3.10+ stdlib and built-in Windows PowerShell only. Read-only monitoring: runs completely windowless via `pythonw.exe` and never blocks or terminates Claude.
 
 ## What It Checks
 
@@ -16,9 +16,9 @@ Zero third-party dependencies — Python 3.10+ stdlib and built-in Windows Power
 ## Requirements
 
 * Windows 10 / 11 with Claude Desktop installed (MSIX package)
-* Python 3.10+ on `PATH`
+* Python 3.10+ on `PATH` (including `pythonw.exe`, bundled with standard Windows Python)
 
-## Quick Start
+## Install
 
 ```powershell
 git clone https://github.com/givewgun/claude-watchdog.git
@@ -33,23 +33,61 @@ python watchdog.py --force
 # 3. Once reviewed, save your current build + runtime state as the clean baseline
 python watchdog.py --approve
 
-# 4. Install the silent background Scheduled Task
-#    (instant AppX Event ID 400 update trigger + logon + 15-min runtime check)
+# 4. Register the silent background Scheduled Task (windowless via pythonw.exe)
+#    Triggers on Claude AppX Event ID 400 updates + logon + every 15 minutes
 powershell -ExecutionPolicy Bypass -File install-task.ps1
 ```
 
-## Day-to-Day Usage
+## Start / Run Now
 
-* **Manual force scan:** Double-click `check-now.cmd` or run `python watchdog.py --force`
-* **Read latest audit report:** Open `reports\LATEST.md`
-* **Approve a flagged update (only after reviewing the report):**
-  ```powershell
-  python watchdog.py --approve
-  ```
-* **Uninstall background Scheduled Task:**
-  ```powershell
-  powershell -ExecutionPolicy Bypass -File install-task.ps1 -Uninstall
-  ```
+The watchdog runs as a Windows Scheduled Task (wakes up on Claude updates and every 15 minutes, checks via `winreg` in <1s with zero child processes when unchanged, then exits), so there is no permanently running daemon.
+
+```powershell
+# Re-enable background monitoring if previously paused
+Enable-ScheduledTask -TaskName "ClaudeDesktopWatchdog"
+
+# Trigger the background task right now (silent)
+Start-ScheduledTask -TaskName "ClaudeDesktopWatchdog"
+
+# Run a full manual scan in the terminal (or double-click check-now.cmd)
+python watchdog.py --force
+
+# Approve a flagged update (only after reviewing reports\LATEST.md)
+python watchdog.py --approve
+```
+
+## Stop / Pause Temporarily
+
+Pauses all automatic triggers while keeping the task registration and baseline intact:
+
+```powershell
+# Pause all automatic triggers (Event 400, logon, 15-min timer)
+Disable-ScheduledTask -TaskName "ClaudeDesktopWatchdog"
+
+# Stop immediately if a scan is currently mid-run
+Stop-ScheduledTask -TaskName "ClaudeDesktopWatchdog"
+```
+
+## Check Status & Reports
+
+```powershell
+Get-ScheduledTask -TaskName "ClaudeDesktopWatchdog" | Select-Object TaskName, State
+Get-ScheduledTaskInfo -TaskName "ClaudeDesktopWatchdog" | Select-Object LastRunTime, LastTaskResult, NextRunTime
+```
+
+* **Latest audit report:** `reports\LATEST.md`
+* **Background log (changes/alerts/errors):** `data\watchdog.log`
+
+## Uninstall
+
+```powershell
+# Remove the Scheduled Task from Windows
+powershell -ExecutionPolicy Bypass -File install-task.ps1 -Uninstall
+
+# (Optional) Delete the folder and local baselines/reports
+cd ..
+Remove-Item -Recurse -Force claude-watchdog
+```
 
 ## How Alerts Work
 
