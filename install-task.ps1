@@ -4,7 +4,7 @@ param(
 
 $taskName = "ClaudeDesktopWatchdog"
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$runner = Join-Path $scriptDir "run-watchdog.ps1"
+$watchdogPy = Join-Path $scriptDir "watchdog.py"
 
 if ($Uninstall) {
     Unregister-ScheduledTask -TaskName $taskName -Confirm:$false -ErrorAction SilentlyContinue
@@ -12,9 +12,29 @@ if ($Uninstall) {
     exit 0
 }
 
+# Resolve real GUI-subsystem pythonw.exe so Windows NEVER flashes a console window
+$pythonw = $null
+try {
+    $resolved = & python -c "import sys, pathlib; p = pathlib.Path(sys.executable).with_name('pythonw.exe'); print(p if p.exists() else '')" 2>$null
+    if ($resolved -and (Test-Path $resolved.Trim())) {
+        $pythonw = $resolved.Trim()
+    }
+} catch {}
+
+if (-not $pythonw) {
+    $cmd = Get-Command pythonw.exe -ErrorAction SilentlyContinue
+    if ($cmd) { $pythonw = $cmd.Source }
+}
+
+if (-not $pythonw) {
+    Write-Error "Could not locate pythonw.exe on PATH. Install Python 3.10+ for Windows and retry."
+    exit 1
+}
+
 $action = New-ScheduledTaskAction `
-    -Execute "powershell.exe" `
-    -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$runner`""
+    -Execute $pythonw `
+    -Argument "`"$watchdogPy`" --scheduled" `
+    -WorkingDirectory $scriptDir
 
 $triggerLogon = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
 $triggerRepeat = New-ScheduledTaskTrigger `
@@ -45,7 +65,7 @@ try {
         -Action $action `
         -Trigger @($triggerLogon, $triggerRepeat, $triggerAppx) `
         -Settings $settings `
-        -Description "Audits Claude Desktop MSIX updates immediately on install (Event ID 400) plus logon/15-min runtime-drop checks." `
+        -Description "Audits Claude Desktop MSIX updates immediately on install (Event ID 400) plus logon/15-min runtime-drop checks (windowless via pythonw.exe)." `
         -Force -ErrorAction Stop | Out-Null
     $hasEventTrigger = $true
 } catch {
@@ -55,12 +75,12 @@ try {
         -Action $action `
         -Trigger $triggers `
         -Settings $settings `
-        -Description "Audits Claude Desktop MSIX updates and runtime drops at logon and every 15 minutes." `
+        -Description "Audits Claude Desktop MSIX updates and runtime drops at logon and every 15 minutes (windowless via pythonw.exe)." `
         -Force | Out-Null
 }
 
 if ($hasEventTrigger) {
-    Write-Output "Registered scheduled task '$taskName' (instant AppX Event 400 trigger + logon + 15-min runtime check, hidden)."
+    Write-Output "Registered scheduled task '$taskName' using $pythonw (windowless; instant AppX Event 400 + logon + 15-min check)."
 } else {
-    Write-Output "Registered scheduled task '$taskName' (logon + 15-min check, hidden; run elevated to also attach instant AppX Event 400 trigger)."
+    Write-Output "Registered scheduled task '$taskName' using $pythonw (windowless; logon + 15-min check)."
 }

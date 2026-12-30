@@ -34,6 +34,8 @@ DATA_DIR = SCRIPT_DIR / "data"
 REPORTS_DIR = SCRIPT_DIR / "reports"
 BASELINE_PATH = DATA_DIR / "baseline.json"
 STATE_PATH = DATA_DIR / "state.json"
+LOG_PATH = DATA_DIR / "watchdog.log"
+NO_WINDOW_FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 BINARY_EXTENSIONS = {
     ".bin", ".wasm", ".node", ".exe", ".dll", ".dat", ".enc",
@@ -289,7 +291,13 @@ def find_claude_msix_package() -> tuple[str, Path] | None:
         "-Command",
         "Get-AppxPackage -Name 'Claude' | Select-Object Version, InstallLocation | ConvertTo-Json -Compress",
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
+    res = subprocess.run(
+        cmd,
+        capture_output=True,
+        text=True,
+        timeout=20,
+        creationflags=NO_WINDOW_FLAGS,
+    )
     if res.returncode != 0 or not res.stdout.strip():
         return None
     parsed = json.loads(res.stdout)
@@ -788,7 +796,23 @@ def send_toast(title: str, message: str, urgent: bool = False) -> None:
     ]
     if urgent:
         cmd.append("-Urgent")
-    subprocess.run(cmd, capture_output=True, text=True, timeout=15)
+    subprocess.run(
+        cmd,
+        capture_output=True,
+        text=True,
+        timeout=15,
+        creationflags=NO_WINDOW_FLAGS,
+    )
+
+
+def append_log(message: str) -> None:
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        ts = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        with LOG_PATH.open("a", encoding="utf-8") as f:
+            f.write(f"[{ts}] {message}\n")
+    except OSError:
+        pass
 
 
 def make_synthetic_asar(asar_path: Path, files_map: dict[str, bytes]) -> None:
@@ -901,6 +925,7 @@ def main() -> int:
     parser.add_argument("--no-notify", action="store_true", help="Suppress Windows Toast notifications")
     parser.add_argument("--self-test", action="store_true", help="Run synthetic threat-detection self-test")
     parser.add_argument("--json", action="store_true", help="Print machine-readable JSON summary to stdout")
+    parser.add_argument("--scheduled", action="store_true", help="Background scheduled mode (logs changes/alerts to data/watchdog.log)")
     args = parser.parse_args()
 
     if args.self_test:
@@ -996,6 +1021,9 @@ def main() -> int:
         "notified_sig": notified_sig,
     }
     STATE_PATH.write_text(json.dumps(state_out, indent=2), encoding="utf-8")
+
+    if args.scheduled:
+        append_log(f"version={version} status={status} alerts={len(crit_high)} info={len(findings) - len(crit_high)} report={report_path.name}")
 
     if args.json:
         print(json.dumps({
