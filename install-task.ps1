@@ -58,7 +58,7 @@ try {
     $triggerAppx = New-CimInstance -CimClass $eventTriggerClass -ClientOnly
     $triggerAppx.Enabled = $true
     $triggerAppx.Delay = "PT5S"
-    $triggerAppx.Subscription = '<QueryList><Query Id="0" Path="Microsoft-Windows-AppXDeploymentServer/Operational"><Select Path="Microsoft-Windows-AppXDeploymentServer/Operational">*[System[(EventID=400)]]</Select></Query></QueryList>'
+    $triggerAppx.Subscription = '<QueryList><Query Id="0" Path="Microsoft-Windows-AppXDeploymentServer/Operational"><Select Path="Microsoft-Windows-AppXDeploymentServer/Operational">*[System[(EventID=400)]] and (*[EventData[Data[@Name=''PackageDisplayName'']=''Claude'']] or *[EventData[Data[@Name=''CallingProcess'']=''claude.exe'']])</Select></Query></QueryList>'
 
     Register-ScheduledTask `
         -TaskName $taskName `

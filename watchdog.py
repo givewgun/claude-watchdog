@@ -25,9 +25,15 @@ import struct
 import subprocess
 import sys
 import tempfile
+import traceback
 from collections import Counter
 from pathlib import Path
 from typing import Any
+
+try:
+    import winreg
+except ImportError:
+    winreg = None  # type: ignore[assignment]
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DATA_DIR = SCRIPT_DIR / "data"
@@ -50,9 +56,10 @@ RUNTIME_EXCLUDED_DIRS = {
     "cache", "code cache", "gpucache", "dawngraphitecache", "dawnwebgpucache",
     "shadercache", "grshadercache", "gpupersistentcache", "network",
     "service worker", "scratch-workspaces", "claude-code", "claude-code-spare",
-    "uv-runtime", "vm_bundles", "crashpad", "blob_storage", "indexeddb",
-    "local storage", "session storage", "webstorage", "shared_proto_db",
-    "file system", "partitions", "sentry", "git-shadow", "logs",
+    "claude-code-sessions", "uv-runtime", "vm_bundles", "crashpad",
+    "blob_storage", "indexeddb", "local storage", "session storage",
+    "webstorage", "shared_proto_db", "file system", "partitions", "sentry",
+    "git-shadow", "logs",
 }
 
 # Known high-confidence Indicators of Compromise (Umber Finch & similar)
@@ -282,8 +289,55 @@ def scan_runtime_data(data_root: Path | None) -> dict[str, Any]:
     }
 
 
+def _parse_version_tuple(ver: str) -> tuple[int, ...]:
+    parts: list[int] = []
+    for p in ver.split("."):
+        try:
+            parts.append(int(p))
+        except ValueError:
+            parts.append(0)
+    return tuple(parts)
+
+
 def find_claude_msix_package() -> tuple[str, Path] | None:
-    """Locate the currently installed Windows MSIX Claude Desktop package."""
+    """Locate the currently installed Windows MSIX Claude Desktop package.
+
+    Uses pure-Python winreg first (~1 ms, zero child processes) and falls back
+    to Get-AppxPackage if needed.
+    """
+    if winreg is not None:
+        sub = r"Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Packages"
+        candidates: list[tuple[str, Path]] = []
+        for root in (winreg.HKEY_CURRENT_USER, winreg.HKEY_LOCAL_MACHINE):
+            try:
+                with winreg.OpenKey(root, sub) as key:
+                    idx = 0
+                    while True:
+                        try:
+                            name = winreg.EnumKey(key, idx)
+                            idx += 1
+                        except OSError:
+                            break
+                        if not name.startswith("Claude_"):
+                            continue
+                        m = re.match(r"^Claude_([0-9]+(?:\.[0-9]+)+)_", name)
+                        if not m:
+                            continue
+                        try:
+                            with winreg.OpenKey(key, name) as pkg_key:
+                                pkg_root_str, _ = winreg.QueryValueEx(pkg_key, "PackageRootFolder")
+                            pkg_root = Path(pkg_root_str)
+                            if pkg_root.exists():
+                                candidates.append((m.group(1), pkg_root))
+                        except OSError:
+                            continue
+            except OSError:
+                continue
+        if candidates:
+            candidates.sort(key=lambda item: _parse_version_tuple(item[0]), reverse=True)
+            return candidates[0]
+
+    # Fallback to PowerShell Get-AppxPackage (still windowless via CREATE_NO_WINDOW)
     cmd = [
         "powershell",
         "-NoProfile",
@@ -300,9 +354,14 @@ def find_claude_msix_package() -> tuple[str, Path] | None:
     )
     if res.returncode != 0 or not res.stdout.strip():
         return None
-    parsed = json.loads(res.stdout)
+    try:
+        parsed = json.loads(res.stdout)
+    except json.JSONDecodeError:
+        return None
+    if not parsed:
+        return None
     if isinstance(parsed, list):
-        parsed = sorted(parsed, key=lambda x: [int(p) for p in x["Version"].split(".")], reverse=True)[0]
+        parsed = sorted(parsed, key=lambda x: _parse_version_tuple(str(x["Version"])), reverse=True)[0]
     version = str(parsed["Version"])
     install_loc = Path(parsed["InstallLocation"])
     if not install_loc.exists():
@@ -965,21 +1024,33 @@ def main() -> int:
     findings = compare_with_baseline(current, baseline)
     crit_high = [f for f in findings if f.severity in {"CRITICAL", "HIGH"}]
 
-    timestamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
-    report_path = REPORTS_DIR / f"audit-{version}-{timestamp}.md"
-    write_report(current, baseline, findings, report_path)
-    latest_report = REPORTS_DIR / "LATEST.md"
-    shutil.copyfile(report_path, latest_report)
-
     status = "ALERT" if crit_high else "CLEAN"
+    alert_sig = sha256_bytes("|".join(sorted(f.title for f in crit_high)).encode("utf-8"))[:12]
+
+    same_ongoing_alert = (
+        not args.force
+        and not args.approve
+        and status == "ALERT"
+        and state.get("last_checked_version") == version
+        and state.get("last_status") == "ALERT"
+        and state.get("notified_sig") == alert_sig
+    )
+
+    latest_report = REPORTS_DIR / "LATEST.md"
+    if same_ongoing_alert and state.get("last_report") and Path(state["last_report"]).exists():
+        # Avoid creating duplicate report files every 15 minutes while an alert awaits user review
+        report_path = Path(state["last_report"])
+    else:
+        timestamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+        report_path = REPORTS_DIR / f"audit-{version}-{timestamp}.md"
+        write_report(current, baseline, findings, report_path)
+        shutil.copyfile(report_path, latest_report)
 
     if args.approve or (baseline is None and status == "CLEAN") or (status == "CLEAN"):
         BASELINE_PATH.write_text(json.dumps(current, indent=2), encoding="utf-8")
         if args.approve and status == "ALERT":
             status = "APPROVED"
 
-    # Deduplicate alert notifications using a fingerprint of (version, status, alert titles)
-    alert_sig = sha256_bytes("|".join(sorted(f.title for f in crit_high)).encode("utf-8"))[:12]
     already_notified = (
         state.get("notified_version") == version
         and state.get("notified_status") == status
@@ -1022,7 +1093,7 @@ def main() -> int:
     }
     STATE_PATH.write_text(json.dumps(state_out, indent=2), encoding="utf-8")
 
-    if args.scheduled:
+    if args.scheduled and not same_ongoing_alert:
         append_log(f"version={version} status={status} alerts={len(crit_high)} info={len(findings) - len(crit_high)} report={report_path.name}")
 
     if args.json:
@@ -1046,4 +1117,11 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except SystemExit:
+        raise
+    except Exception:
+        if "--scheduled" in sys.argv:
+            append_log("UNHANDLED EXCEPTION:\n" + traceback.format_exc().strip())
+        raise
