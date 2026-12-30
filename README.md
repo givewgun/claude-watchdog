@@ -4,6 +4,8 @@ Automated update and runtime auditor for Windows MSIX **Claude Desktop** install
 
 Zero third-party dependencies — Python 3.10+ stdlib and built-in Windows PowerShell only. Read-only monitoring: runs completely windowless via `pythonw.exe` and never blocks or terminates Claude.
 
+> See [docs/UMBER_FINCH_SIMULATION.md](docs/UMBER_FINCH_SIMULATION.md) for a zero-prior-knowledge hindsight simulation of what alerts, reports, and response steps this watchdog would have produced during the December 2026 *Umber Finch* rollout.
+
 ## What It Checks
 
 1. **Known IoCs** — Scans filenames, Electron JS bundles, and `Claude-Data` for known covert-telemetry signatures (`umber-finch`, `device_check_token`, `cai_glistening_summit`, etc.).
