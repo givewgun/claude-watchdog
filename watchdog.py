@@ -38,6 +38,7 @@ except ImportError:
 SCRIPT_DIR = Path(__file__).resolve().parent
 DATA_DIR = SCRIPT_DIR / "data"
 REPORTS_DIR = SCRIPT_DIR / "reports"
+BASELINES_DIR = SCRIPT_DIR / "baselines"
 BASELINE_PATH = DATA_DIR / "baseline.json"
 STATE_PATH = DATA_DIR / "state.json"
 LOG_PATH = DATA_DIR / "watchdog.log"
@@ -977,10 +978,64 @@ def run_self_test() -> int:
         return 0
 
 
+def sanitize_reference_baseline(inv: dict[str, Any]) -> dict[str, Any]:
+    """Strip machine-specific fields so a baseline can be safely shared/versioned."""
+    return {
+        "schema_version": inv.get("schema_version", 2),
+        "reference_baseline": True,
+        "version": inv["version"],
+        "exported_at": dt.datetime.now().isoformat(timespec="seconds"),
+        "disk_binaries": inv.get("disk_binaries", {}),
+        "disk_resource_files": inv.get("disk_resource_files", {}),
+        "asar_binaries": inv.get("asar_binaries", {}),
+        "asar_resource_files": inv.get("asar_resource_files", {}),
+        "native_pe_imports": inv.get("native_pe_imports", {}),
+        "api_endpoints": inv.get("api_endpoints", []),
+        "fingerprint_hits": inv.get("fingerprint_hits", {}),
+    }
+
+
+def resolve_baseline_arg(spec: str) -> Path:
+    """Resolve --baseline <version-or-path> to a JSON file path."""
+    direct = Path(spec)
+    if direct.exists() and direct.is_file():
+        return direct
+    candidate = BASELINES_DIR / (spec if spec.endswith(".json") else f"{spec}.json")
+    if candidate.exists() and candidate.is_file():
+        return candidate
+    raise FileNotFoundError(
+        f"Baseline '{spec}' not found as a file path or in {BASELINES_DIR}. "
+        f"Run --list-baselines to see available reference versions."
+    )
+
+
+def list_reference_baselines() -> int:
+    files = sorted(BASELINES_DIR.glob("*.json")) if BASELINES_DIR.exists() else []
+    if not files:
+        print(f"No reference baselines found in {BASELINES_DIR}.")
+        return 0
+    print(f"Available reference baselines in {BASELINES_DIR}:")
+    for p in files:
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            ver = d.get("version", p.stem)
+            db = len(d.get("disk_binaries", {}))
+            ab = len(d.get("asar_binaries", {}))
+            pe = sum(len(v) for v in d.get("native_pe_imports", {}).values())
+            ep = len(d.get("api_endpoints", []))
+            print(f"  - {ver} ({p.name}): {db} disk bins, {ab} ASAR bins, {pe} native DLL imports, {ep} /api/ endpoints")
+        except Exception as exc:
+            print(f"  - {p.name}: <unreadable: {exc}>")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Claude Desktop Update & Binary Watchdog")
     parser.add_argument("--force", action="store_true", help="Run full scan even if version matches last audited version")
     parser.add_argument("--approve", action="store_true", help="Accept the currently installed build & runtime state as the new clean baseline")
+    parser.add_argument("--baseline", metavar="VERSION_OR_PATH", help="Optional reference baseline version (from baselines/) or JSON file path to compare against")
+    parser.add_argument("--list-baselines", action="store_true", help="List available reference baselines in baselines/")
+    parser.add_argument("--export-baseline", nargs="?", const="", metavar="OUTPUT_PATH", help="Export a sanitized, shareable reference baseline of the installed Claude build")
     parser.add_argument("--no-notify", action="store_true", help="Suppress Windows Toast notifications")
     parser.add_argument("--self-test", action="store_true", help="Run synthetic threat-detection self-test")
     parser.add_argument("--json", action="store_true", help="Print machine-readable JSON summary to stdout")
@@ -989,6 +1044,9 @@ def main() -> int:
 
     if args.self_test:
         return run_self_test()
+
+    if args.list_baselines:
+        return list_reference_baselines()
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -1004,11 +1062,30 @@ def main() -> int:
 
     version, pkg_root = pkg
     runtime_data_dir = get_claude_data_dir()
-    baseline = json.loads(BASELINE_PATH.read_text(encoding="utf-8")) if BASELINE_PATH.exists() else None
+
+    if args.export_baseline is not None:
+        inv = scan_package(version, pkg_root, runtime_data_dir=None)
+        sanitized = sanitize_reference_baseline(inv)
+        out_path = Path(args.export_baseline) if args.export_baseline else (BASELINES_DIR / f"{version}.json")
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(sanitized, indent=2), encoding="utf-8")
+        print(f"Exported sanitized reference baseline for {version} -> {out_path}")
+        return 0
+
+    using_custom_ref = bool(args.baseline)
+    if using_custom_ref:
+        try:
+            ref_path = resolve_baseline_arg(args.baseline)
+        except FileNotFoundError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        baseline = json.loads(ref_path.read_text(encoding="utf-8"))
+    else:
+        baseline = json.loads(BASELINE_PATH.read_text(encoding="utf-8")) if BASELINE_PATH.exists() else None
     state = json.loads(STATE_PATH.read_text(encoding="utf-8")) if STATE_PATH.exists() else {}
 
     # Fast path when MSIX version hasn't changed: still check Claude-Data for runtime-dropped payloads!
-    if not args.force and not args.approve and baseline is not None and baseline.get("schema_version", 1) >= 2:
+    if not using_custom_ref and not args.force and not args.approve and baseline is not None and baseline.get("schema_version", 1) >= 2:
         if state.get("last_checked_version") == version and state.get("last_status") in {"CLEAN", "APPROVED"}:
             runtime_scan = scan_runtime_data(runtime_data_dir)
             rt_findings = compare_runtime_drops(runtime_scan, baseline.get("runtime_files", {}))
@@ -1028,7 +1105,8 @@ def main() -> int:
     alert_sig = sha256_bytes("|".join(sorted(f.title for f in crit_high)).encode("utf-8"))[:12]
 
     same_ongoing_alert = (
-        not args.force
+        not using_custom_ref
+        and not args.force
         and not args.approve
         and status == "ALERT"
         and state.get("last_checked_version") == version
@@ -1046,9 +1124,13 @@ def main() -> int:
         write_report(current, baseline, findings, report_path)
         shutil.copyfile(report_path, latest_report)
 
-    if args.approve or (baseline is None and status == "CLEAN") or (status == "CLEAN"):
+    if not using_custom_ref and (args.approve or (baseline is None and status == "CLEAN") or (status == "CLEAN")):
         BASELINE_PATH.write_text(json.dumps(current, indent=2), encoding="utf-8")
         if args.approve and status == "ALERT":
+            status = "APPROVED"
+    elif using_custom_ref and args.approve:
+        BASELINE_PATH.write_text(json.dumps(current, indent=2), encoding="utf-8")
+        if status == "ALERT":
             status = "APPROVED"
 
     already_notified = (
@@ -1060,7 +1142,7 @@ def main() -> int:
     notified_version = state.get("notified_version")
     notified_status = state.get("notified_status")
     notified_sig = state.get("notified_sig")
-    if not args.no_notify and (args.force or not already_notified):
+    if not using_custom_ref and not args.no_notify and (args.force or not already_notified):
         if status == "ALERT":
             top_titles = "; ".join(f.title for f in crit_high[:2])
             send_toast(
@@ -1081,17 +1163,18 @@ def main() -> int:
             notified_status = status
             notified_sig = alert_sig
 
-    state_out = {
-        "last_checked_at": current["scanned_at"],
-        "last_checked_version": version,
-        "last_status": status,
-        "last_report": str(report_path),
-        "alert_count": len(crit_high),
-        "notified_version": notified_version,
-        "notified_status": notified_status,
-        "notified_sig": notified_sig,
-    }
-    STATE_PATH.write_text(json.dumps(state_out, indent=2), encoding="utf-8")
+    if not using_custom_ref or args.approve:
+        state_out = {
+            "last_checked_at": current["scanned_at"],
+            "last_checked_version": version,
+            "last_status": status,
+            "last_report": str(report_path),
+            "alert_count": len(crit_high),
+            "notified_version": notified_version,
+            "notified_status": notified_status,
+            "notified_sig": notified_sig,
+        }
+        STATE_PATH.write_text(json.dumps(state_out, indent=2), encoding="utf-8")
 
     if args.scheduled and not same_ongoing_alert:
         append_log(f"version={version} status={status} alerts={len(crit_high)} info={len(findings) - len(crit_high)} report={report_path.name}")

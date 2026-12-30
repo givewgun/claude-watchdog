@@ -1,0 +1,3365 @@
+{
+  "schema_version": 2,
+  "reference_baseline": true,
+  "version": "20.10192.1.0",
+  "exported_at": "2026-12-30T20:24:31",
+  "disk_binaries": {
+    "app/claude.exe": {
+      "size": 251089232
+    },
+    "app/claude_wer.dll": {
+      "size": 446288,
+      "sha256": "185bd19d20ca3376566caaf0dad6783e60cb50fa8f2bce2ab897a358c9e79703"
+    },
+    "app/d3dcompiler_47.dll": {
+      "size": 4774672,
+      "sha256": "46ab808ceda98fd9d8f4b36fd262a8f590b0b562169b914597d88b83b4317c5c"
+    },
+    "app/dxcompiler.dll": {
+      "size": 25805136,
+      "sha256": "90ea9f22fee35b25129da6031bdeb230bc7ed92a6ab6ba0719a3021ef6d228d9"
+    },
+    "app/ffmpeg.dll": {
+      "size": 3118928,
+      "sha256": "5ffdb2da090b07513a49cfd06da3ddb6fba6d74924beb8b06c37e30ae1be7adb"
+    },
+    "app/icudtl.dat": {
+      "size": 10824576,
+      "entropy": 6.44,
+      "sha256": "e1ed8f674bb8449731b79cae956042da59f9ecbd37c8d3f86586a22b4836e5b2"
+    },
+    "app/resources/app.asar.unpacked/node_modules/@ant/claude-native/claude-native-binding.node": {
+      "size": 15339856,
+      "entropy": 6.017,
+      "sha256": "d1f5f74692c5127b29d050b726ae17125089e7bc521be38c9831096e20cab16d"
+    },
+    "app/resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/conpty.node": {
+      "size": 314192,
+      "entropy": 6.316,
+      "sha256": "7ba6462029c3c653bf4fcd48ebfdbb2c39eb6b4886753e747e7c618cd9e293e2"
+    },
+    "app/resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/conpty/OpenConsole.exe": {
+      "size": 1110184,
+      "entropy": 6.412,
+      "sha256": "19ec9bc7d6e26821a23ed7d433f66695a61ebc8ac8c27aba81a48df64e5845ba"
+    },
+    "app/resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/conpty/conpty.dll": {
+      "size": 140408,
+      "entropy": 6.615,
+      "sha256": "6e7560421d33988923dda5596abb868c13024b31b5b8dea0df0f701c73aeba65"
+    },
+    "app/resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/conpty_console_list.node": {
+      "size": 155472,
+      "entropy": 6.339,
+      "sha256": "a6b010e4f22ae8f20c4b24e0ba3706296deb3fcd4faa119988c5bacef4f6a8fe"
+    },
+    "app/resources/app.asar.unpacked/resources/github-mcp/github-mcp-server.exe": {
+      "size": 26574160,
+      "entropy": 6.312,
+      "sha256": "586e917c0dbffaafcd619fbcba70fd03aa1558c49221f29233ccf763513fe8ca"
+    },
+    "app/resources/app.asar.unpacked/resources/office365-mcp/msal-node-runtime.node": {
+      "size": 365904,
+      "entropy": 6.248,
+      "sha256": "1517ce532e1652fad3c8c8783605a3bb245a5cb378210159141b081757f3a866"
+    },
+    "app/resources/app.asar.unpacked/resources/office365-mcp/msalruntime.dll": {
+      "size": 3393160,
+      "entropy": 6.284,
+      "sha256": "371f2c91e8de8cc138348267096749882f730a260fb0dc03f7afd4869a48356f"
+    },
+    "app/resources/chrome-native-host.exe": {
+      "size": 1333584,
+      "entropy": 6.054,
+      "sha256": "c00a23c05d1534ec0f96d7dc0855bd49ce2957898e87329d15cf314a46c40649"
+    },
+    "app/resources/claude-make-data-folder.exe": {
+      "size": 1597776,
+      "entropy": 6.216,
+      "sha256": "828be5b22fb6f18df8b7e5de4a54f7bd05b65f2c80a5c95c3ef184f69035a282"
+    },
+    "app/resources/claude-ssh-askpass.exe": {
+      "size": 2661712,
+      "entropy": 6.224,
+      "sha256": "554c6d7778371b957f7283a45de2e2419841d6f76ea544c7d9a06fdc6f2cde2f"
+    },
+    "app/resources/claude-ssh-broker.exe": {
+      "size": 2600272,
+      "entropy": 6.215,
+      "sha256": "6049737ffcfcd40b64f08fd7c9fac2f7e87b46c8537206c4e8deb9de1cfcad39"
+    },
+    "app/resources/claude-ssh-proxy.exe": {
+      "size": 1977168,
+      "entropy": 6.216,
+      "sha256": "b5142cff036c6252a5af86847aa9a644b4d635dbd91e707958460ecb5a1075bc"
+    },
+    "app/resources/cowork-svc.exe": {
+      "size": 12638032,
+      "entropy": 6.22,
+      "sha256": "f6f82ec237d68444b595a6a8e1e6f876eeef002f0de5e649e991dfa854a3cc29"
+    },
+    "app/resources/smol-bin.x64.vhdx": {
+      "size": 37748736,
+      "entropy": 0.011,
+      "sha256": "5bfd0b1c524b2d4c99dce8229b6d7cd4bee35e9a581a45d61835e1884a25a359"
+    },
+    "app/snapshot_blob.bin": {
+      "size": 374568,
+      "entropy": 3.161,
+      "sha256": "e92d25d1ff579dd43864d3f949dba86378c0bf242b296d91a964698bbb5ebf09"
+    },
+    "app/v8_context_snapshot.bin": {
+      "size": 753600,
+      "entropy": 3.161,
+      "sha256": "cf7d5ce2552bc4f0541bb5fba70a2ee0eb59c8b8207a0b3cc3d713767cbebd66"
+    },
+    "app/vk_swiftshader.dll": {
+      "size": 5477712,
+      "sha256": "fbde8a02991982e1d46a765c28849a9cdb04f7d1d495b368b437dc27c268b97d"
+    },
+    "app/vulkan-1.dll": {
+      "size": 978256,
+      "sha256": "49021b4f198de6cc1f480449b5a89f9e6a58a6f32e01336af87de4e71ba52332"
+    }
+  },
+  "disk_resource_files": {
+    "app/resources/app.asar": {
+      "size": 163723742
+    },
+    "app/resources/app.asar.unpacked/node_modules/@ant/claude-native/claude-native-binding.node": {
+      "size": 15339856,
+      "entropy": 6.017,
+      "sha256": "d1f5f74692c5127b29d050b726ae17125089e7bc521be38c9831096e20cab16d"
+    },
+    "app/resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/conpty.node": {
+      "size": 314192,
+      "entropy": 6.316,
+      "sha256": "7ba6462029c3c653bf4fcd48ebfdbb2c39eb6b4886753e747e7c618cd9e293e2"
+    },
+    "app/resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/conpty/OpenConsole.exe": {
+      "size": 1110184,
+      "entropy": 6.412,
+      "sha256": "19ec9bc7d6e26821a23ed7d433f66695a61ebc8ac8c27aba81a48df64e5845ba"
+    },
+    "app/resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/conpty/conpty.dll": {
+      "size": 140408,
+      "entropy": 6.615,
+      "sha256": "6e7560421d33988923dda5596abb868c13024b31b5b8dea0df0f701c73aeba65"
+    },
+    "app/resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/conpty_console_list.node": {
+      "size": 155472,
+      "entropy": 6.339,
+      "sha256": "a6b010e4f22ae8f20c4b24e0ba3706296deb3fcd4faa119988c5bacef4f6a8fe"
+    },
+    "app/resources/app.asar.unpacked/resources/github-mcp/github-mcp-server.exe": {
+      "size": 26574160,
+      "entropy": 6.312,
+      "sha256": "586e917c0dbffaafcd619fbcba70fd03aa1558c49221f29233ccf763513fe8ca"
+    },
+    "app/resources/app.asar.unpacked/resources/office365-mcp/msal-node-runtime.node": {
+      "size": 365904,
+      "entropy": 6.248,
+      "sha256": "1517ce532e1652fad3c8c8783605a3bb245a5cb378210159141b081757f3a866"
+    },
+    "app/resources/app.asar.unpacked/resources/office365-mcp/msalruntime.dll": {
+      "size": 3393160,
+      "entropy": 6.284,
+      "sha256": "371f2c91e8de8cc138348267096749882f730a260fb0dc03f7afd4869a48356f"
+    },
+    "app/resources/chrome-native-host.exe": {
+      "size": 1333584,
+      "entropy": 6.054,
+      "sha256": "c00a23c05d1534ec0f96d7dc0855bd49ce2957898e87329d15cf314a46c40649"
+    },
+    "app/resources/claude-make-data-folder.exe": {
+      "size": 1597776,
+      "entropy": 6.216,
+      "sha256": "828be5b22fb6f18df8b7e5de4a54f7bd05b65f2c80a5c95c3ef184f69035a282"
+    },
+    "app/resources/claude-ssh-askpass.exe": {
+      "size": 2661712,
+      "entropy": 6.224,
+      "sha256": "554c6d7778371b957f7283a45de2e2419841d6f76ea544c7d9a06fdc6f2cde2f"
+    },
+    "app/resources/claude-ssh-broker.exe": {
+      "size": 2600272,
+      "entropy": 6.215,
+      "sha256": "6049737ffcfcd40b64f08fd7c9fac2f7e87b46c8537206c4e8deb9de1cfcad39"
+    },
+    "app/resources/claude-ssh-proxy.exe": {
+      "size": 1977168,
+      "entropy": 6.216,
+      "sha256": "b5142cff036c6252a5af86847aa9a644b4d635dbd91e707958460ecb5a1075bc"
+    },
+    "app/resources/cowork-svc.exe": {
+      "size": 12638032,
+      "entropy": 6.22,
+      "sha256": "f6f82ec237d68444b595a6a8e1e6f876eeef002f0de5e649e991dfa854a3cc29"
+    },
+    "app/resources/ion-dist.asar": {
+      "size": 187623066
+    },
+    "app/resources/smol-bin.x64.vhdx": {
+      "size": 37748736,
+      "entropy": 0.011,
+      "sha256": "5bfd0b1c524b2d4c99dce8229b6d7cd4bee35e9a581a45d61835e1884a25a359"
+    },
+    "app/resources/start-scripts/artifactAppWindowGlobals.js": {
+      "size": 8066
+    },
+    "app/resources/start-scripts/manifest.json": {
+      "size": 436
+    },
+    "app/resources/start-scripts/subframeMediaDevices.js": {
+      "size": 1499
+    }
+  },
+  "asar_binaries": {
+    "app.asar:.vite/build/frame-local-worker/dist/html_rewriter_bg.wasm": {
+      "size": 888070,
+      "unpacked": false,
+      "entropy": 5.459,
+      "sha256": "b7c516abc898535d65b73e8c87f3349df43a39b0c455e7cfbda949ba7e6bba13"
+    },
+    "app.asar:node_modules/@ant/claude-native/claude-native-binding.node": {
+      "size": 15319040,
+      "unpacked": true
+    },
+    "app.asar:node_modules/node-pty/prebuilds/win32-x64/conpty.node": {
+      "size": 293376,
+      "unpacked": true
+    },
+    "app.asar:node_modules/node-pty/prebuilds/win32-x64/conpty/OpenConsole.exe": {
+      "size": 1089376,
+      "unpacked": true
+    },
+    "app.asar:node_modules/node-pty/prebuilds/win32-x64/conpty/conpty.dll": {
+      "size": 119608,
+      "unpacked": true
+    },
+    "app.asar:node_modules/node-pty/prebuilds/win32-x64/conpty_console_list.node": {
+      "size": 134656,
+      "unpacked": true
+    },
+    "app.asar:resources/github-mcp/github-mcp-server.exe": {
+      "size": 26553344,
+      "unpacked": true
+    },
+    "app.asar:resources/office365-mcp/msal-node-runtime.node": {
+      "size": 345088,
+      "unpacked": true
+    },
+    "app.asar:resources/office365-mcp/msalruntime.dll": {
+      "size": 3372352,
+      "unpacked": true
+    },
+    "ion-dist.asar:assets/v1/c00d06c82-oQ7rr3us.wasm": {
+      "size": 6051,
+      "unpacked": false,
+      "entropy": 5.787,
+      "sha256": "09b5975f76c591e1587ad1084ce4ed6a441ccf47629a54e6eaac369fb6350035"
+    },
+    "ion-dist.asar:assets/v1/c027dd034-DGIy3dKH.wasm": {
+      "size": 3341,
+      "unpacked": false,
+      "entropy": 5.786,
+      "sha256": "011562b08de6301f16d8940a7061f7adcf07728bcb38841ecbd02a76e3b1d01f"
+    },
+    "ion-dist.asar:assets/v1/c0f635d0e-CZPv1iQu.wasm": {
+      "size": 997,
+      "unpacked": false,
+      "entropy": 5.677,
+      "sha256": "0208bc53e337eb263f92166a32deb881ed6db6bda5f3a98102f48dc0140cb504"
+    },
+    "ion-dist.asar:assets/v1/c14703658-BMUHk05F.wasm": {
+      "size": 1027,
+      "unpacked": false,
+      "entropy": 5.483,
+      "sha256": "109396941aeb9f2afbcd391c37266f6411464b92b6a7d02d11a04b4033b530db"
+    },
+    "ion-dist.asar:assets/v1/c15f9976d-Dvqdn1Pu.wasm": {
+      "size": 5315,
+      "unpacked": false,
+      "entropy": 5.935,
+      "sha256": "b4041dad7251173d2e55ad59ed0a4d632b361be9a5a990efffc51d68f38ac198"
+    },
+    "ion-dist.asar:assets/v1/c1b1ed905-CO75UGhr.wasm": {
+      "size": 2992,
+      "unpacked": false,
+      "entropy": 5.58,
+      "sha256": "22d63ce7d16e48ff92fd7aecd1146dea9e55dc7b4af2e3f75353764bee3145b8"
+    },
+    "ion-dist.asar:assets/v1/c1e35bcba-DzUKAd0J.wasm": {
+      "size": 30484,
+      "unpacked": false,
+      "entropy": 5.997,
+      "sha256": "c7809ca617562fa1a5ca4cd78fdddd5ac51b78d1b0d4369c102102fef4dbefb8"
+    },
+    "ion-dist.asar:assets/v1/c1f2174ca-nbhlEFgG.wasm": {
+      "size": 15424,
+      "unpacked": false,
+      "entropy": 5.675,
+      "sha256": "ef01eaec819b9967af2735b4c422e618fe88940f606f4f797587e6bc762f9e73"
+    },
+    "ion-dist.asar:assets/v1/c202fd05a-BHb_9Oks.wasm": {
+      "size": 1014,
+      "unpacked": false,
+      "entropy": 5.546,
+      "sha256": "8cdc5c912b19b301fc8b392fd0b30c978a1b330383bcf2a17e407e4329e53c1b"
+    },
+    "ion-dist.asar:assets/v1/c20849376-Du5pRr7Y.wasm": {
+      "size": 466610,
+      "unpacked": false,
+      "entropy": 5.431,
+      "sha256": "fd885c2d12e5951e59d761ebd4a006e06254b1491fd6f530c92b69fb4d8d77d9"
+    },
+    "ion-dist.asar:assets/v1/c238b8d81-CZN9NG32.wasm": {
+      "size": 1557,
+      "unpacked": false,
+      "entropy": 5.522,
+      "sha256": "5c9640cad466825afc4473c892ada8367fbc3b19a0729f5570ccfb9c43bf0efb"
+    },
+    "ion-dist.asar:assets/v1/c23eeeb43-B7cj28Bo.wasm": {
+      "size": 10987,
+      "unpacked": false,
+      "entropy": 5.883,
+      "sha256": "d022c34db84dd8ce4fe9df265b7f95f07e8dfb410be7396bf02d0316bee22132"
+    },
+    "ion-dist.asar:assets/v1/c25f7e525-CLcbYzcV.wasm": {
+      "size": 8852,
+      "unpacked": false,
+      "entropy": 5.636,
+      "sha256": "f66f18af550b4ce7e944ec543242a3e52a51c993e7def0dfb466e52f62fbdaa0"
+    },
+    "ion-dist.asar:assets/v1/c272ceadb-D-OixPFR.wasm": {
+      "size": 3361,
+      "unpacked": false,
+      "entropy": 5.135,
+      "sha256": "fb2032769e09bf75a53e8f51d833d740cd952d411ed4c1cf735e3dc722795e7e"
+    },
+    "ion-dist.asar:assets/v1/c29bcfb9f-DJ8VaeTW.wasm": {
+      "size": 1931,
+      "unpacked": false,
+      "entropy": 5.767,
+      "sha256": "32f29e9cf41a6fdf948b0602ec432fdec660262da92962e700370dacf52db357"
+    },
+    "ion-dist.asar:assets/v1/c2ab4f27a-Cvocg1P-.wasm": {
+      "size": 3703,
+      "unpacked": false,
+      "entropy": 5.113,
+      "sha256": "4e0b4ba3c1e5a3bd14f2ca66bd4274575de2876231217c3a221f304360dc4dc5"
+    },
+    "ion-dist.asar:assets/v1/c2b9abafd-DeiUdJRt.wasm": {
+      "size": 9352,
+      "unpacked": false,
+      "entropy": 5.938,
+      "sha256": "b0c3ff832615da5ed361cb498d0a9264d40fe42300186dfcf2d7ae987d6b1276"
+    },
+    "ion-dist.asar:assets/v1/c2c066a21-BxwpXLQQ.wasm": {
+      "size": 1582,
+      "unpacked": false,
+      "entropy": 5.803,
+      "sha256": "5b40f8540d75e252f5a9484a95abbdf836d7f4846b3ac62e78ffe7e4a5a86e8a"
+    },
+    "ion-dist.asar:assets/v1/c2c5f2cba-CSmT7RwI.wasm": {
+      "size": 10781,
+      "unpacked": false,
+      "entropy": 5.843,
+      "sha256": "ab384e786ddebd3bc76a5bf986955854a013cc4bd76af5d277cbf26dca80e6f9"
+    },
+    "ion-dist.asar:assets/v1/c2d2dee7a-J0N97DZC.wasm": {
+      "size": 595,
+      "unpacked": false,
+      "entropy": 5.504,
+      "sha256": "64fd101e563cc8ed9a677bf536adf9c451d3fc418dddf75d02d79a14b264d450"
+    },
+    "ion-dist.asar:assets/v1/c2f0056df-CqakXbn1.wasm": {
+      "size": 560,
+      "unpacked": false,
+      "entropy": 5.472,
+      "sha256": "95bf390eca0add021e9cf812dd49c42c0f31c6d4fc14ab27b498b4329c6a5ad7"
+    },
+    "ion-dist.asar:assets/v1/c2f2d399f--7L49iAb.wasm": {
+      "size": 9144,
+      "unpacked": false,
+      "entropy": 5.843,
+      "sha256": "3c0cde9cf35b77e5a11b2603fcdddca9213ad78c379e740a7c825a00806c24be"
+    },
+    "ion-dist.asar:assets/v1/c3015ca4f-CeoIxepH.wasm": {
+      "size": 77820,
+      "unpacked": false,
+      "entropy": 5.417,
+      "sha256": "92f96d8b37f57d8bcdd62a7131595012e8d041b5e51d4b059f8992296810fecc"
+    },
+    "ion-dist.asar:assets/v1/c32c0d97f-BAlnqCK7.wasm": {
+      "size": 1475,
+      "unpacked": false,
+      "entropy": 5.676,
+      "sha256": "033ed971c099d0045db72633f380af67e31496db0ba94a02848bdf8b3541b8e0"
+    },
+    "ion-dist.asar:assets/v1/c344735b7-D4k-pvaf.wasm": {
+      "size": 1087,
+      "unpacked": false,
+      "entropy": 5.422,
+      "sha256": "e2538c96c0b29690df674a5fa1e49618b8d8a2965fb6e9716254730b1428d25e"
+    },
+    "ion-dist.asar:assets/v1/c34d1f91f-BBHPegRt.wasm": {
+      "size": 4799,
+      "unpacked": false,
+      "entropy": 5.71,
+      "sha256": "54f62a9eb97e7e83a10d4e99925c8af0b02c3d3a30c1fbc7cb7fa13655e21a27"
+    },
+    "ion-dist.asar:assets/v1/c35955a62-DsUXHNAG.wasm": {
+      "size": 1357744,
+      "unpacked": false,
+      "entropy": 5.567,
+      "sha256": "be9e406c42334b8870488e7e765e2e9df890638700993c042712610349441db9"
+    },
+    "ion-dist.asar:assets/v1/c393b7e38-ChQHmTwV.wasm": {
+      "size": 1671,
+      "unpacked": false,
+      "entropy": 5.766,
+      "sha256": "6888fd78e71547fe3c505222326ec8e6701eb93fb979bc014de0819391e54db9"
+    },
+    "ion-dist.asar:assets/v1/c393cb7f5-DrlX3uQX.wasm": {
+      "size": 1909,
+      "unpacked": false,
+      "entropy": 5.467,
+      "sha256": "7199b7cdafb9500411c38eb590b021f1b1308a9197785d4e09fd66ecf32b8199"
+    },
+    "ion-dist.asar:assets/v1/c39410d2b-BmRgFwOM.wasm": {
+      "size": 1783,
+      "unpacked": false,
+      "entropy": 5.166,
+      "sha256": "f6aa5d72e98284c0f87335abaa1435def8f449c0fdddfafff2a65f78062290ea"
+    },
+    "ion-dist.asar:assets/v1/c3f5ead17-BXcPqaoS.wasm": {
+      "size": 582,
+      "unpacked": false,
+      "entropy": 5.233,
+      "sha256": "db39cbb459ff5a2f6cd79fa36500c27a8a9dc767cb3ca05992ea2877e382e4d4"
+    },
+    "ion-dist.asar:assets/v1/c41323917-DLsjlHgt.wasm": {
+      "size": 3596,
+      "unpacked": false,
+      "entropy": 5.358,
+      "sha256": "9976e55770917c9eb886816c07bc6e01c25696e41d1ea1c9eb98d4bc58f12bd9"
+    },
+    "ion-dist.asar:assets/v1/c4204e4de-B4ymwbLQ.wasm": {
+      "size": 1190,
+      "unpacked": false,
+      "entropy": 5.683,
+      "sha256": "04906e198db3ef321376dfc8c42550504522333e9571243a5ca90bc8f8e36aa2"
+    },
+    "ion-dist.asar:assets/v1/c456a0fa1-q8QQm9eg.wasm": {
+      "size": 1243,
+      "unpacked": false,
+      "entropy": 5.523,
+      "sha256": "6450c9270d14803a6126c60d0a8be3ff8119290201264c3bff136c571555c58f"
+    },
+    "ion-dist.asar:assets/v1/c45932699-DDpcYslz.wasm": {
+      "size": 1624,
+      "unpacked": false,
+      "entropy": 5.557,
+      "sha256": "7e14268f36647eb11bb173e71cc2060949b23ff0dd54b69a73d0100008068ab4"
+    },
+    "ion-dist.asar:assets/v1/c466deec7-BwtNRE2o.wasm": {
+      "size": 2079,
+      "unpacked": false,
+      "entropy": 5.567,
+      "sha256": "ccd8dfbccec748199c23e6331c2dd65e3298286bda9e0e373b72b08d5f290563"
+    },
+    "ion-dist.asar:assets/v1/c47224073-CLUN6hMJ.wasm": {
+      "size": 11425,
+      "unpacked": false,
+      "entropy": 6.007,
+      "sha256": "346b9e9b6d85d6d84be353585a841edd19c922bac38933d583ece0ceea6a8d06"
+    },
+    "ion-dist.asar:assets/v1/c4a8a08f0-BnoM5RAU.wasm": {
+      "size": 9436,
+      "unpacked": false,
+      "entropy": 5.57,
+      "sha256": "9f29fede4d03f71aaa59cb9e9e3ad516cea553ecc77fa2c1d66f3bd39f4fb45d"
+    },
+    "ion-dist.asar:assets/v1/c4b43b0ae-DKTUw6TH.wasm": {
+      "size": 7807,
+      "unpacked": false,
+      "entropy": 5.618,
+      "sha256": "b28275a0d9caf1d82749f88ed374ba859a68dd8f97bb9a80f60f1b1c64ceed70"
+    },
+    "ion-dist.asar:assets/v1/c4d90362d-xI_cKx36.wasm": {
+      "size": 367,
+      "unpacked": false,
+      "entropy": 5.513,
+      "sha256": "9aa622f7b479537ec214ec0af2c94f4dca2ec698712008346b844c2ba927f3b2"
+    },
+    "ion-dist.asar:assets/v1/c4f1362eb-CrP3pfLO.wasm": {
+      "size": 8478,
+      "unpacked": false,
+      "entropy": 5.849,
+      "sha256": "c2ad6aa9200ff2c28ff1db1ec90db3c92e0f3b40a6c9b52ee8d1dee02aeb659c"
+    },
+    "ion-dist.asar:assets/v1/c4f15e97f-mqe71sMQ.wasm": {
+      "size": 682,
+      "unpacked": false,
+      "entropy": 5.618,
+      "sha256": "3ee94eb3bacd917a0512e9f1cb037ad11fc07de616c13ae6bc449a92847e9554"
+    },
+    "ion-dist.asar:assets/v1/c4fba3bc0-DlF61RWt.wasm": {
+      "size": 3170,
+      "unpacked": false,
+      "entropy": 5.793,
+      "sha256": "5f5ff7edd642fedf5b97e60bc2a88533243d321b379ed57ca36571b0055d6f5c"
+    },
+    "ion-dist.asar:assets/v1/c51aaf9db-D7uNiLQ9.wasm": {
+      "size": 3170,
+      "unpacked": false,
+      "entropy": 5.694,
+      "sha256": "a7efd3b85f79a741502b5691db0937d804d725c3a7e872b963806cbb5d9b73fd"
+    },
+    "ion-dist.asar:assets/v1/c53e066b0-Dy3_Tqg7.wasm": {
+      "size": 1921,
+      "unpacked": false,
+      "entropy": 5.198,
+      "sha256": "de69855e00a55e66fc1b2faa76a5fa11a396f55916b15eb3178a80a7154efc92"
+    },
+    "ion-dist.asar:assets/v1/c53f5f7ef-CbGX2NCF.wasm": {
+      "size": 7032,
+      "unpacked": false,
+      "entropy": 5.113,
+      "sha256": "6230b33e6666c6dba02f389b6abe2ca38d82c9c25c781ecf3b516de89a4a1b44"
+    },
+    "ion-dist.asar:assets/v1/c5669b8e4-C0xnc-dr.wasm": {
+      "size": 9513,
+      "unpacked": false,
+      "entropy": 5.934,
+      "sha256": "f5317e390840374b2b5b2b97c34df4a69a249ebdbf1d44081841c36c3f713df6"
+    },
+    "ion-dist.asar:assets/v1/c572cda51-BV3jReOD.wasm": {
+      "size": 2153,
+      "unpacked": false,
+      "entropy": 5.436,
+      "sha256": "ea08ee24c578c076521da0fd90af541610faf15654065c9bc58779d4ef62a1a8"
+    },
+    "ion-dist.asar:assets/v1/c57c2877c-DVBDu4nE.wasm": {
+      "size": 3215,
+      "unpacked": false,
+      "entropy": 4.937,
+      "sha256": "3aafeffe5f1e3ca14c955176579e4e2fc82ddef635531f2307c819b1af99589f"
+    },
+    "ion-dist.asar:assets/v1/c58e53d13-xgLs8dmo.wasm": {
+      "size": 7319,
+      "unpacked": false,
+      "entropy": 5.941,
+      "sha256": "6bcd1f8e4446736228c7a22c717c1f8e330ec67e3a45a6f4be96550f0154b6e1"
+    },
+    "ion-dist.asar:assets/v1/c590fc197-DEMTb7Nj.wasm": {
+      "size": 3163,
+      "unpacked": false,
+      "entropy": 5.708,
+      "sha256": "a92158faa7d1c8e454689b5df579f648da394314c6b76ddc2bc8c42db1bbe1f6"
+    },
+    "ion-dist.asar:assets/v1/c5b61aa1a-ua7Mf4w1.wasm": {
+      "size": 247,
+      "unpacked": false,
+      "entropy": 4.922,
+      "sha256": "b87eba9c1e66150d44b98a8a68e6948db896e0ea7e09d4393d888fdf353d16d3"
+    },
+    "ion-dist.asar:assets/v1/c5df398e7-DHj8jY7S.wasm": {
+      "size": 4944,
+      "unpacked": false,
+      "entropy": 4.907,
+      "sha256": "73bb13299a1544bced8d83798ffc898226e74cc28e84795da10d0fc64f094d6b"
+    },
+    "ion-dist.asar:assets/v1/c5e4c8dfa-Bvl3s1Zt.wasm": {
+      "size": 1083,
+      "unpacked": false,
+      "entropy": 5.529,
+      "sha256": "b25719b8c943202b154c277424647c79e42a39af6af6959650045297eb2e336e"
+    },
+    "ion-dist.asar:assets/v1/c5f202e7a-BZEv3slh.wasm": {
+      "size": 3469,
+      "unpacked": false,
+      "entropy": 5.911,
+      "sha256": "6fd0fd36d8a6eb90bed862cd126e3284b2654313b57c87d0d7ee2bafd072124c"
+    },
+    "ion-dist.asar:assets/v1/c5f3f4681-Cyoq1ZTz.wasm": {
+      "size": 4534,
+      "unpacked": false,
+      "entropy": 5.626,
+      "sha256": "44845e61c13c08a1b37b3be6aa5579c8162b41cbc38b1a713f1e5274e57d15e8"
+    },
+    "ion-dist.asar:assets/v1/c606eaf84-CJxu3B4m.wasm": {
+      "size": 2031,
+      "unpacked": false,
+      "entropy": 5.763,
+      "sha256": "45c0d8ccc0390448fd8bf2115ffa3ced2a194b694fae41f46c174223de1a6bd2"
+    },
+    "ion-dist.asar:assets/v1/c60c05c63-DijYQHS1.wasm": {
+      "size": 2413,
+      "unpacked": false,
+      "entropy": 5.742,
+      "sha256": "3d1199270e0c94d2757bfcf306c41816674e22145d64b1a11938baf03099ad1e"
+    },
+    "ion-dist.asar:assets/v1/c60f5ad19-6tckorGD.wasm": {
+      "size": 620,
+      "unpacked": false,
+      "entropy": 5.52,
+      "sha256": "b29d81125775526a781b2be7fd7839b116d0ea26b5f75c7e7d78e7e0a066572e"
+    },
+    "ion-dist.asar:assets/v1/c6217c07f-BXWpCywX.wasm": {
+      "size": 7829,
+      "unpacked": false,
+      "entropy": 5.729,
+      "sha256": "556ff8e71872ffef71db65f21f916045daba30d9fc786b313d1abb7f1d5a23be"
+    },
+    "ion-dist.asar:assets/v1/c628cb567-DzPoP0NY.wasm": {
+      "size": 311,
+      "unpacked": false,
+      "entropy": 5.089,
+      "sha256": "4488466292dfe1d97bb34ebc8fcc876514d29092cc605a6f32df9c5cd51de91f"
+    },
+    "ion-dist.asar:assets/v1/c62da6734-Bp1TfH4m.wasm": {
+      "size": 1062,
+      "unpacked": false,
+      "entropy": 5.694,
+      "sha256": "fe4bedde50a4cb9950ee2beedae4795c06e6ecc370d5ff68e4f7034890ab86d2"
+    },
+    "ion-dist.asar:assets/v1/c64e88b02-Dn3ZIG-n.wasm": {
+      "size": 4394,
+      "unpacked": false,
+      "entropy": 5.762,
+      "sha256": "002e3d1fd6fe12a28bd26b47c446e184d638cd5f280bf614dac5ae89db06982c"
+    },
+    "ion-dist.asar:assets/v1/c6ba1412f-CqI8S0ih.wasm": {
+      "size": 1606,
+      "unpacked": false,
+      "entropy": 5.683,
+      "sha256": "eec9b29befe2e8e658e391188cbe0ae8d1fe42f2e08c18e3bd329e55e83ef5b2"
+    },
+    "ion-dist.asar:assets/v1/c6eedc03a-jkvoruiL.wasm": {
+      "size": 17448,
+      "unpacked": false,
+      "entropy": 5.379,
+      "sha256": "7e6f98447ad668ea1e2b6b83d5597f9fc813777b6309a98e2f45a45f2616fc47"
+    },
+    "ion-dist.asar:assets/v1/c70cc9c17-B1hkPB1s.wasm": {
+      "size": 9304,
+      "unpacked": false,
+      "entropy": 5.989,
+      "sha256": "3ab364c30f39ac8e353b0c69b7e8877b83b6be25fd001da57c8827e221506081"
+    },
+    "ion-dist.asar:assets/v1/c714ab9fb-B143kWvj.wasm": {
+      "size": 7037,
+      "unpacked": false,
+      "entropy": 5.849,
+      "sha256": "54e4ab80da0291d73e2e1cf78a9999217797a79bd5f3b541b15a3b3a2d882e43"
+    },
+    "ion-dist.asar:assets/v1/c72812e30-DzpbcFsy.wasm": {
+      "size": 3779,
+      "unpacked": false,
+      "entropy": 5.653,
+      "sha256": "23748001b79ac5f43d39d93128c55ada34f9e53d837e83f25a115345ea91f71b"
+    },
+    "ion-dist.asar:assets/v1/c72b4ff96-Ch-id98K.wasm": {
+      "size": 722,
+      "unpacked": false,
+      "entropy": 5.696,
+      "sha256": "b2a5bc63801bd68d71c00ec363a5d639d32b50191d5dde9d819561b4e39f794d"
+    },
+    "ion-dist.asar:assets/v1/c74b56586-6vIWtYTE.wasm": {
+      "size": 3882,
+      "unpacked": false,
+      "entropy": 5.742,
+      "sha256": "b82073a4a16e5ccb34d15fe92da80f3e610e61db32d08dc24590e6d2433d5433"
+    },
+    "ion-dist.asar:assets/v1/c76c45088-v_a3XXBM.wasm": {
+      "size": 1981,
+      "unpacked": false,
+      "entropy": 5.153,
+      "sha256": "d9199a16d1605a145e59c5a04c89243928cb8b0ed9c537d606550ed86fabf50c"
+    },
+    "ion-dist.asar:assets/v1/c76ededa5-XQZdh_Gp.wasm": {
+      "size": 3928,
+      "unpacked": false,
+      "entropy": 4.98,
+      "sha256": "e236d0caf6266c7d507b8ad4313e2d73c53aaa32695e80b9412692c3a7fd5c23"
+    },
+    "ion-dist.asar:assets/v1/c78282a10-BnfSihnL.wasm": {
+      "size": 8597,
+      "unpacked": false,
+      "entropy": 5.936,
+      "sha256": "5246c3c92ba222045f37e9a07459e331869b773893125a5792d3e69e03d424c6"
+    },
+    "ion-dist.asar:assets/v1/c7c5cc52f-D2z2tIIw.wasm": {
+      "size": 1566,
+      "unpacked": false,
+      "entropy": 5.631,
+      "sha256": "d6b00c0ef484eb392769f08900bc32c4e26923fefe787cc0a1bdd6a304b87e62"
+    },
+    "ion-dist.asar:assets/v1/c7dccd50a-BRSP8fa2.wasm": {
+      "size": 7848,
+      "unpacked": false,
+      "entropy": 5.328,
+      "sha256": "e97c81899ed5237d9a68c21ee0a461816c1c50e91a69e12a845f7a1bad8f6682"
+    },
+    "ion-dist.asar:assets/v1/c7f9d3e4a-psw--ABG.wasm": {
+      "size": 980,
+      "unpacked": false,
+      "entropy": 5.492,
+      "sha256": "2b25aac78cf43171bcc1ce52b998266384ada5bfbfd44eb769042d20d1027dca"
+    },
+    "ion-dist.asar:assets/v1/c80791b3a-BRW_prFX.wasm": {
+      "size": 3324,
+      "unpacked": false,
+      "entropy": 5.843,
+      "sha256": "9fe6bf52fe0bda23188d0c7370771d4b5d92428ead5a1d7cd1d045e7c5bad66f"
+    },
+    "ion-dist.asar:assets/v1/c8134b840-CyeNQ1IE.wasm": {
+      "size": 7170,
+      "unpacked": false,
+      "entropy": 6.018,
+      "sha256": "4fbb05d7ae5c056f6c0459e975891ea9f27f73d91862d989c1fd824eb260f58e"
+    },
+    "ion-dist.asar:assets/v1/c818056db-X04Py24b.wasm": {
+      "size": 10344,
+      "unpacked": false,
+      "entropy": 5.873,
+      "sha256": "eb68df19e719f2591f031ba4686db18593b6ee6db793eec0cc4136109f713b1b"
+    },
+    "ion-dist.asar:assets/v1/c81b53456-h4jQ7gKx.wasm": {
+      "size": 1444,
+      "unpacked": false,
+      "entropy": 5.208,
+      "sha256": "b0b010c9b5d237f081dd665f61fefca7d7779c3ba609b4fede59d3468987da38"
+    },
+    "ion-dist.asar:assets/v1/c8277e091-BgL1OfIx.wasm": {
+      "size": 6379,
+      "unpacked": false,
+      "entropy": 5.864,
+      "sha256": "dee709858b48112e145294238ce37a2f0b982ed6853563800aea38f2daa15ebe"
+    },
+    "ion-dist.asar:assets/v1/c832688f4-OIBbwP5o.wasm": {
+      "size": 619,
+      "unpacked": false,
+      "entropy": 5.624,
+      "sha256": "1c6611521e2f39979e55caa7c103c7831e4916f6ac3c0cda30c20a6f851b08ea"
+    },
+    "ion-dist.asar:assets/v1/c83e4a96a-BYj1nb9U.wasm": {
+      "size": 1795,
+      "unpacked": false,
+      "entropy": 5.803,
+      "sha256": "3deb0983e86f95cf39d085d2509c93204accf7f85a48225cc15b1120df39fc92"
+    },
+    "ion-dist.asar:assets/v1/c8c8cf553-TfqU4xZC.wasm": {
+      "size": 2632,
+      "unpacked": false,
+      "entropy": 5.704,
+      "sha256": "8abf79ea5fe5b1d6d3f845c1849a3cbe91a283b8844d6d1e2e4bcc2cf0b796ab"
+    },
+    "ion-dist.asar:assets/v1/c93769d01-BBPBo1MG.wasm": {
+      "size": 5632,
+      "unpacked": false,
+      "entropy": 5.82,
+      "sha256": "024d67273acefca73f3a5e97ca865cef43b4aa556b5403d1a89de9f984be50b4"
+    },
+    "ion-dist.asar:assets/v1/c93f725a0-EmCu42Hy.wasm": {
+      "size": 8255,
+      "unpacked": false,
+      "entropy": 5.74,
+      "sha256": "a8817daf55312c8a3c34b85ec43c1e9e0e7f47644c1d9691542275c8e72df0f6"
+    },
+    "ion-dist.asar:assets/v1/c94f59083-DzeYyDep.wasm": {
+      "size": 10991,
+      "unpacked": false,
+      "entropy": 5.974,
+      "sha256": "87a7e17dace9028558ec0640ef52eca5dea45371c4394b4949a9e0905f817de5"
+    },
+    "ion-dist.asar:assets/v1/c951c1f75-CNptwgH0.wasm": {
+      "size": 11575,
+      "unpacked": false,
+      "entropy": 5.999,
+      "sha256": "ac888aec3716897943f0035c6f647d76187d6549d2f0e3d9616ce34d5aab3be8"
+    },
+    "ion-dist.asar:assets/v1/c9d409b75-jjPmiT25.wasm": {
+      "size": 2078,
+      "unpacked": false,
+      "entropy": 5.741,
+      "sha256": "cd9df088e1052ec4a6e8b481a77db0a24fdb451add359ac452a81b1e236f9ed5"
+    },
+    "ion-dist.asar:assets/v1/c9e3669d1-Dj7a73j3.wasm": {
+      "size": 2497,
+      "unpacked": false,
+      "entropy": 5.657,
+      "sha256": "466339c820932410398ff046517a354b46c93688a4057b5350b5cf35285d2095"
+    },
+    "ion-dist.asar:assets/v1/ca20d785d-BzvjYwHv.wasm": {
+      "size": 10900,
+      "unpacked": false,
+      "entropy": 5.86,
+      "sha256": "f6f5d0a3ab54bb52f9a2e206809f3d7658667a6024ee1dec7e44da5081294322"
+    },
+    "ion-dist.asar:assets/v1/ca8a64cef-U7XG9Bcd.wasm": {
+      "size": 1421,
+      "unpacked": false,
+      "entropy": 5.142,
+      "sha256": "d982c35ea8bacf878edff14768ac58445a6f367391ae2a9282e84702c98bdc06"
+    },
+    "ion-dist.asar:assets/v1/ca942cb04-E-lFLz2f.wasm": {
+      "size": 1453,
+      "unpacked": false,
+      "entropy": 5.621,
+      "sha256": "927cdd671ef4f3181a2e537ec4541fbe23413b8dcd019149d2a5631a2f016837"
+    },
+    "ion-dist.asar:assets/v1/cac5c74b6-C4Nrqjs8.wasm": {
+      "size": 22534,
+      "unpacked": false,
+      "entropy": 5.589,
+      "sha256": "7b5ac4b0d8a745895f31b1d8b3b0f9188321b0d1f5ad445390b12bf78db70395"
+    },
+    "ion-dist.asar:assets/v1/cad3699fc-C8eulzzS.wasm": {
+      "size": 4733,
+      "unpacked": false,
+      "entropy": 5.775,
+      "sha256": "4737fff9b7abaa33c0213a77e2d3ec3a0fb2ea640c9a514c09350642633c823f"
+    },
+    "ion-dist.asar:assets/v1/caf7c7e06-CR9d-BgN.wasm": {
+      "size": 1129,
+      "unpacked": false,
+      "entropy": 5.593,
+      "sha256": "247fa63521ad0d96518d14bed76bb5953c195b58411bfbbe4bbcdcf74694efe5"
+    },
+    "ion-dist.asar:assets/v1/cb2f0ad03-DNQXqf7p.wasm": {
+      "size": 3848,
+      "unpacked": false,
+      "entropy": 5.723,
+      "sha256": "6711eb9a07553815c79baed285f5b0b855726ebcc49a81d6a1c22e8d44e0ddbd"
+    },
+    "ion-dist.asar:assets/v1/cb3073067-BvxPIign.wasm": {
+      "size": 4715,
+      "unpacked": false,
+      "entropy": 5.878,
+      "sha256": "e1b02f821663ea5420636dd1b7b3c0b57c63ec985aeca887b9c69835700f86ed"
+    },
+    "ion-dist.asar:assets/v1/cb644d7b7-DFQiOUxN.wasm": {
+      "size": 1854,
+      "unpacked": false,
+      "entropy": 5.73,
+      "sha256": "4b0ff013fa21cd5e6d7e4e61f2eaedce27f2df04f4d5db5a08410cac8854f139"
+    },
+    "ion-dist.asar:assets/v1/cb6efd606-BPHcFcC1.wasm": {
+      "size": 7241,
+      "unpacked": false,
+      "entropy": 5.593,
+      "sha256": "20de77606939016ef061b44287d62d0398e591076f2f7d614357a663ed33f038"
+    },
+    "ion-dist.asar:assets/v1/cbaad2c48-BB3mSNQ7.wasm": {
+      "size": 4042,
+      "unpacked": false,
+      "entropy": 5.817,
+      "sha256": "261f9a5150cdae6f3e03c2f30307f1ec95c1641905126a92d1f9eb97317ca4e1"
+    },
+    "ion-dist.asar:assets/v1/cbb141276-CbVHUZa8.wasm": {
+      "size": 2745,
+      "unpacked": false,
+      "entropy": 5.733,
+      "sha256": "04f15c948b5a42fa47e7b15e63398911c3afb3953b49a95a7ebd54b106cf950f"
+    },
+    "ion-dist.asar:assets/v1/cbea456a6-DmwBuwOQ.wasm": {
+      "size": 7657,
+      "unpacked": false,
+      "entropy": 5.628,
+      "sha256": "9ede9460a6449dfe89d4fbedb6fb7b50cba8533e7d461bcaad34ab70e833d0df"
+    },
+    "ion-dist.asar:assets/v1/cc24ec540-zFOY3yKC.wasm": {
+      "size": 703,
+      "unpacked": false,
+      "entropy": 5.697,
+      "sha256": "16e90f95934a5f6e30f9a06bb8ec2d2fe141a17192051d960c0fda65ce24af1c"
+    },
+    "ion-dist.asar:assets/v1/cc2e285cb-TR5m9nYI.wasm": {
+      "size": 3739,
+      "unpacked": false,
+      "entropy": 5.933,
+      "sha256": "b82e8e591be65f016e2e4480ddd3c34c073eb05bcbc917ffadc92efecc78b3a1"
+    },
+    "ion-dist.asar:assets/v1/cc38f933e-ClObQQii.wasm": {
+      "size": 654,
+      "unpacked": false,
+      "entropy": 5.616,
+      "sha256": "03a5b0de11c247de14c8d45c24648ccbb4fed247fcae0b2f9f5ea2c220be88cd"
+    },
+    "ion-dist.asar:assets/v1/cc41da48d-CcP29pzp.wasm": {
+      "size": 2912,
+      "unpacked": false,
+      "entropy": 5.818,
+      "sha256": "bb4451f7c7f7dbba84c95669673b6c01ac4deec09b68cf9fab0449874f367de8"
+    },
+    "ion-dist.asar:assets/v1/cc7a628cb-fXXEI9kU.wasm": {
+      "size": 4649,
+      "unpacked": false,
+      "entropy": 5.72,
+      "sha256": "c34db5c3bcd751ed72cc52bd5a6285161a9402ac110816fe067b83bb73c34a2b"
+    },
+    "ion-dist.asar:assets/v1/ccd5dbf36-CgiT308D.wasm": {
+      "size": 2209,
+      "unpacked": false,
+      "entropy": 5.765,
+      "sha256": "958813bf6d69e77d5d5e5c9c4ed52e2cf190aa20f1ff28f1726e9a97c2dc261e"
+    },
+    "ion-dist.asar:assets/v1/ccddc72c9-BRGpIa66.wasm": {
+      "size": 3673,
+      "unpacked": false,
+      "entropy": 5.49,
+      "sha256": "2e6358569a30e85e6c4d2f8ecb0c4967a880cf145d4bee5231e1bfee8990716e"
+    },
+    "ion-dist.asar:assets/v1/cd574d4bb-Cvw6N6PT.wasm": {
+      "size": 13717,
+      "unpacked": false,
+      "entropy": 5.94,
+      "sha256": "09d51e4cc6a6c15800f46904d80d29e0c854bb5b37352e3bff1439baf29a77ae"
+    },
+    "ion-dist.asar:assets/v1/cd711b551-CoZz_Q0n.wasm": {
+      "size": 10959,
+      "unpacked": false,
+      "entropy": 5.495,
+      "sha256": "dfc08078ba9ab5f869dde6e66b19b2ac83aa62a5d881255cdb1669c9349c2c56"
+    },
+    "ion-dist.asar:assets/v1/cdc1d71bb-DPg0Awf4.wasm": {
+      "size": 2220,
+      "unpacked": false,
+      "entropy": 5.731,
+      "sha256": "54b2dab1e9e8f80c2bad67a1d61ae2135cce2f64d6a0db424c7c24873706c1b7"
+    },
+    "ion-dist.asar:assets/v1/cdd5b9598-DSDls41x.wasm": {
+      "size": 987,
+      "unpacked": false,
+      "entropy": 5.639,
+      "sha256": "2524234ff6f4afa9913ba07d2310a705c0af0ab7430d8f03642daf2c9ee5048d"
+    },
+    "ion-dist.asar:assets/v1/cde9b9ed7-y15FUE4h.wasm": {
+      "size": 21619,
+      "unpacked": false,
+      "entropy": 5.959,
+      "sha256": "e3168931491c0d68e22275ef18f9ce1966e97ac8eccf9046f77b9f72785c6142"
+    },
+    "ion-dist.asar:assets/v1/cdea12ffb-C1idkz1m.wasm": {
+      "size": 550,
+      "unpacked": false,
+      "entropy": 5.585,
+      "sha256": "6d6079f79349e2761fc2c7ba8b62d7f939435cac3d339ed098a7b1cc77db705e"
+    },
+    "ion-dist.asar:assets/v1/ce05180da-iGL61j6w.wasm": {
+      "size": 9447,
+      "unpacked": false,
+      "entropy": 5.765,
+      "sha256": "86ddaf827e2a5b66be32f202cbaa6c169849fbca1f36f57620c1db46e1a00a40"
+    },
+    "ion-dist.asar:assets/v1/ce1bfd762-CeYVE942.wasm": {
+      "size": 9272,
+      "unpacked": false,
+      "entropy": 5.894,
+      "sha256": "703ac29fcb1696d3c41291e71c4f7dd459ac60aed65b469f2a5de41d6d9a9bad"
+    },
+    "ion-dist.asar:assets/v1/ce37e8d91-BJPFJcf3.wasm": {
+      "size": 10235,
+      "unpacked": false,
+      "entropy": 5.537,
+      "sha256": "9d8333cb9c48e6c0fdf72b9587cab6218a92784b8221a3ffdf60260618dd1b8a"
+    },
+    "ion-dist.asar:assets/v1/ce4498598-Dfo8jyXN.wasm": {
+      "size": 3184,
+      "unpacked": false,
+      "entropy": 5.822,
+      "sha256": "d8fb5103342f3490f05284cb8861f57114b262bbfaed79ef7c527e97de1f22d8"
+    },
+    "ion-dist.asar:assets/v1/cec18ad9a-CtGKxpAv.wasm": {
+      "size": 1327,
+      "unpacked": false,
+      "entropy": 5.611,
+      "sha256": "136c9b32e0d18d83be85d161798ec445226288eb34d666ea86893673c51734e3"
+    },
+    "ion-dist.asar:assets/v1/cee434023-3YINbcHe.wasm": {
+      "size": 2622,
+      "unpacked": false,
+      "entropy": 5.737,
+      "sha256": "bb3b6a5155893d2fe47739d989491b57dc6bd3c057b6d34440a7a67e6dcbaea1"
+    },
+    "ion-dist.asar:assets/v1/cf80b6383-D9uoh75R.wasm": {
+      "size": 10540,
+      "unpacked": false,
+      "entropy": 5.912,
+      "sha256": "e13514ad04b6b9b7f31753769df9e5145755ddea13e2e52ed84df14d9752c015"
+    },
+    "ion-dist.asar:assets/v1/cf83a0aa1-g1_vuwJv.wasm": {
+      "size": 7221,
+      "unpacked": false,
+      "entropy": 5.917,
+      "sha256": "1ce7bbab49ba45adfe3ff79d84750c66c963f62af07906a2c351d3c33b2ce497"
+    },
+    "ion-dist.asar:assets/v1/cf8dbbbdb-BoNL_kOV.wasm": {
+      "size": 6327,
+      "unpacked": false,
+      "entropy": 5.766,
+      "sha256": "c344c120ac869b6d0bfbf9da76ead9f54acad2855e1fccee35d912ea6a5415cb"
+    },
+    "ion-dist.asar:assets/v1/cfc35fdc7-BvGfGbvh.wasm": {
+      "size": 15591,
+      "unpacked": false,
+      "entropy": 5.946,
+      "sha256": "e418c7734ddc5d15a8dd84eeadba341bf3730d5e39b697ded02c1aac0e874bb0"
+    },
+    "ion-dist.asar:assets/v1/cfd0f538d-FPsnzfQ0.wasm": {
+      "size": 2135,
+      "unpacked": false,
+      "entropy": 5.467,
+      "sha256": "c7f8ad9ec23e45da3c5629891775e60fc57b73a4ad311ba86178e5cb58c0822c"
+    }
+  },
+  "asar_resource_files": {
+    "app.asar:resources/artifact-libs/npm_chart.js@4.5.0_dist_chart.umd.js": {
+      "size": 208337,
+      "unpacked": false
+    },
+    "app.asar:resources/artifact-libs/npm_gridjs@5.0.2_dist_gridjs.umd.js": {
+      "size": 60552,
+      "unpacked": false
+    },
+    "app.asar:resources/artifact-libs/npm_mermaid@11.17.2_dist_mermaid.min.js": {
+      "size": 3572661,
+      "unpacked": false
+    },
+    "app.asar:resources/bundled-skills/docx.skill": {
+      "size": 175056,
+      "unpacked": false
+    },
+    "app.asar:resources/bundled-skills/draft-design-system.skill": {
+      "size": 53661,
+      "unpacked": false
+    },
+    "app.asar:resources/bundled-skills/frontend-design.skill": {
+      "size": 8021,
+      "unpacked": false
+    },
+    "app.asar:resources/bundled-skills/manifest.json": {
+      "size": 5199,
+      "unpacked": false
+    },
+    "app.asar:resources/bundled-skills/pdf-reading.skill": {
+      "size": 8333,
+      "unpacked": false
+    },
+    "app.asar:resources/bundled-skills/pdf.skill": {
+      "size": 27378,
+      "unpacked": false
+    },
+    "app.asar:resources/bundled-skills/pptx.skill": {
+      "size": 189369,
+      "unpacked": false
+    },
+    "app.asar:resources/bundled-skills/xlsx.skill": {
+      "size": 177095,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/BebasNeue-OFL.md": {
+      "size": 4337,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/Caveat-OFL.md": {
+      "size": 4385,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/DMSans-OFL.md": {
+      "size": 4482,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/Inter-OFL.md": {
+      "size": 4380,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/Lato-OFL.md": {
+      "size": 4407,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/Lora-OFL.md": {
+      "size": 4423,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/Manrope-OFL.md": {
+      "size": 4384,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/Montserrat-OFL.md": {
+      "size": 4400,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/Nunito-OFL.md": {
+      "size": 4385,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/OpenSans-OFL.md": {
+      "size": 4389,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/PlayfairDisplay-OFL.md": {
+      "size": 4449,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/Poppins-OFL.md": {
+      "size": 4385,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/Raleway-OFL.md": {
+      "size": 4497,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/Roboto-OFL.md": {
+      "size": 4394,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/SpaceGrotesk-OFL.md": {
+      "size": 4495,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/WorkSans-OFL.md": {
+      "size": 4396,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_chunk_loader.kjviEmL6.js": {
+      "size": 7043,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_comments.B4-80l5X.js": {
+      "size": 80417,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_file_cache.BYb5uUWj.js": {
+      "size": 3054,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_guide.yZ6TKdar.js": {
+      "size": 25253,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_holder_data.CPKKLeCP.js": {
+      "size": 126954,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_holder_updates.DWxqrGpi.js": {
+      "size": 12585,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_holder_user.DAIroICt.js": {
+      "size": 37093,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_indexed_db.CGLgrwiG.js": {
+      "size": 19369,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_indexed_db_worker.Bkhaxkkb.js": {
+      "size": 2827,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_page_draft.CNBHVBvb.js": {
+      "size": 54954,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_popup.CtVQNfg5.js": {
+      "size": 3419,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_presence.BN6RVa07.js": {
+      "size": 27161,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_resident.CpKPBNyI.js": {
+      "size": 92192,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_routes.C2k2xRXo.js": {
+      "size": 21972,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_server_capture.DSdBb5yK.js": {
+      "size": 8958,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_server_computed.C-KCMyCJ.js": {
+      "size": 63480,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_server_digest.zN3Xm9r8.js": {
+      "size": 5465,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_server_files.BkRrqGUI.js": {
+      "size": 69304,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_server_follow.pRA_SKHW.js": {
+      "size": 7408,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_server_lazy.D1qTYXRE.js": {
+      "size": 152365,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_server_live.CBfezVkZ.js": {
+      "size": 87106,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_server_text.oysnINQQ.js": {
+      "size": 189177,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_server_undo.Bqrc1_cE.js": {
+      "size": 30543,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_server_unsent.jKuvFHYu.js": {
+      "size": 73946,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_shader_wait.C17MlD1f.js": {
+      "size": 750,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_top_level.DeN_dQNR.js": {
+      "size": 53,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_transforms.B5larrWZ.js": {
+      "size": 352133,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_transforms.Cjpzvcp6.js": {
+      "size": 409398,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_translate.Dwuf8q51.js": {
+      "size": 16764,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_use.Cz2VUvFH.js": {
+      "size": 18185,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_view.Dwarnbot.js": {
+      "size": 18667,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_watch.mqFMOcJH.js": {
+      "size": 6477,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_webkit_storage.B7TPVnyT.js": {
+      "size": 3260,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/_worker.BfQbkFRB.js": {
+      "size": 30,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/artifact.D1MT6Fv1.js": {
+      "size": 11252,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/assets.DBSxTFQL.js": {
+      "size": 4943,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/call.CiVTb9NZ.js": {
+      "size": 13480,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/comments.2w2TXaWu.js": {
+      "size": 30938,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/db.BznODvS1.js": {
+      "size": 13530,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/desktop.Cg-NfxDY.js": {
+      "size": 8261,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/dictation.fqXCAGe_.js": {
+      "size": 3914,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/downloads.D9AWD1BK.js": {
+      "size": 6594,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/draft-view.5589935cb1a88fc8.js": {
+      "size": 46780,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/embed.m0D6v_y7.js": {
+      "size": 31811,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/endpoints.DXAvmd6F.js": {
+      "size": 6713,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/files.DzxVbF3R.js": {
+      "size": 6841,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/kernel-0.1.x.Cuno4hho.js": {
+      "size": 24985,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/kernel-journal-top.CI1WHNkX.js": {
+      "size": 39623,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/kernel-journal.Dl5MPIj1.js": {
+      "size": 28030,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/kernel.DdVKs7TV.js": {
+      "size": 45138,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/keyholder.3241bedcd4470c16.js": {
+      "size": 11136,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/lock.5ecf2f4d83e6260d.js": {
+      "size": 13,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/manifest.ac13cc90c1eb3070.json": {
+      "size": 2055,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/mcp.CtRXenCX.js": {
+      "size": 17786,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/mermaid-12.4.1.min.js": {
+      "size": 3824941,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/network.DjhW5keT.js": {
+      "size": 316,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/paste.Dvyv_U40.js": {
+      "size": 2875,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/permissions.DoY0u_jr.js": {
+      "size": 6141,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/push.B5N7EOpW.js": {
+      "size": 1300,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/reads.D960A97N.js": {
+      "size": 10401,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/room.SxRBDSGb.js": {
+      "size": 25413,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/sample.Dw1uqtWb.js": {
+      "size": 24259,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/scratch.DpwXWdLF.js": {
+      "size": 6446,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/server.CCFXzVi6.js": {
+      "size": 363425,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/session.WG9JM_LJ.js": {
+      "size": 3464,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/trace.DZ52jvak.js": {
+      "size": 3398,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/tts.D3MNcfv6.js": {
+      "size": 6801,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/ui.DcUpD514.js": {
+      "size": 22567,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/_runtime/user.DXQ9h24B.js": {
+      "size": 8815,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.0/index.json": {
+      "size": 68,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.1/index.json": {
+      "size": 118,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.10/index.json": {
+      "size": 368,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.11/index.json": {
+      "size": 441,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.12/index.json": {
+      "size": 455,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.13/index.json": {
+      "size": 474,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.14/index.json": {
+      "size": 498,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.15/index.json": {
+      "size": 530,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.16/index.json": {
+      "size": 550,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.17/index.json": {
+      "size": 583,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.18/index.json": {
+      "size": 615,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.19/index.json": {
+      "size": 643,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.2/index.json": {
+      "size": 141,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.20/index.json": {
+      "size": 671,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.21/index.json": {
+      "size": 711,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.22/index.json": {
+      "size": 738,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.23/index.json": {
+      "size": 766,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.24/index.json": {
+      "size": 796,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.25/index.json": {
+      "size": 816,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.26/index.json": {
+      "size": 838,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.27/index.json": {
+      "size": 865,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.28/index.json": {
+      "size": 889,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.29/index.json": {
+      "size": 915,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.3/index.json": {
+      "size": 171,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.30/index.json": {
+      "size": 940,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.31/index.json": {
+      "size": 962,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.4/index.json": {
+      "size": 202,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.5/index.json": {
+      "size": 226,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.6/index.json": {
+      "size": 256,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.7/index.json": {
+      "size": 290,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.8/index.json": {
+      "size": 316,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.1.9/index.json": {
+      "size": 338,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.0/index.json": {
+      "size": 1026,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.1/index.json": {
+      "size": 1060,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.10/index.json": {
+      "size": 1355,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.100/index.json": {
+      "size": 4821,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.101/index.json": {
+      "size": 4881,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.102/index.json": {
+      "size": 4901,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.103/index.json": {
+      "size": 4927,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.104/index.json": {
+      "size": 4960,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.105/index.json": {
+      "size": 4981,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.106/index.json": {
+      "size": 5005,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.107/index.json": {
+      "size": 5034,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.108/index.json": {
+      "size": 5083,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.109/index.json": {
+      "size": 5146,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.11/index.json": {
+      "size": 1386,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.110/index.json": {
+      "size": 5174,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.111/index.json": {
+      "size": 5198,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.112/index.json": {
+      "size": 5237,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.113/index.json": {
+      "size": 5295,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.114/index.json": {
+      "size": 5325,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.12/index.json": {
+      "size": 1421,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.13/index.json": {
+      "size": 1439,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.14/index.json": {
+      "size": 1464,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.15/index.json": {
+      "size": 1495,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.16/index.json": {
+      "size": 1531,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.17/index.json": {
+      "size": 1552,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.18/index.json": {
+      "size": 1596,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.19/index.json": {
+      "size": 1619,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.2/index.json": {
+      "size": 1104,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.20/index.json": {
+      "size": 1644,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.21/index.json": {
+      "size": 1714,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.22/index.json": {
+      "size": 1738,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.23/index.json": {
+      "size": 1766,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.24/index.json": {
+      "size": 1805,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.25/index.json": {
+      "size": 1884,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.26/index.json": {
+      "size": 1901,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.27/index.json": {
+      "size": 1960,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.28/index.json": {
+      "size": 2016,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.29/index.json": {
+      "size": 2046,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.3/index.json": {
+      "size": 1135,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.30/index.json": {
+      "size": 2088,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.31/index.json": {
+      "size": 2117,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.32/index.json": {
+      "size": 2150,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.33/index.json": {
+      "size": 2175,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.34/index.json": {
+      "size": 2197,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.35/index.json": {
+      "size": 2224,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.36/index.json": {
+      "size": 2258,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.37/index.json": {
+      "size": 2266,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.38/index.json": {
+      "size": 2292,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.39/index.json": {
+      "size": 2324,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.4/index.json": {
+      "size": 1177,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.40/index.json": {
+      "size": 2344,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.41/index.json": {
+      "size": 2375,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.42/index.json": {
+      "size": 2399,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.43/index.json": {
+      "size": 2427,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.44/index.json": {
+      "size": 2445,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.45/index.json": {
+      "size": 2472,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.46/index.json": {
+      "size": 2488,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.47/index.json": {
+      "size": 2526,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.48/index.json": {
+      "size": 2551,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.49/index.json": {
+      "size": 2576,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.5/index.json": {
+      "size": 1203,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.50/index.json": {
+      "size": 2607,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.51/index.json": {
+      "size": 2639,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.52/index.json": {
+      "size": 2667,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.53/index.json": {
+      "size": 2714,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.54/index.json": {
+      "size": 2740,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.55/index.json": {
+      "size": 2769,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.56/index.json": {
+      "size": 2796,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.57/index.json": {
+      "size": 2829,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.58/index.json": {
+      "size": 2866,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.59/index.json": {
+      "size": 3062,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.6/index.json": {
+      "size": 1223,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.60/index.json": {
+      "size": 3079,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.61/index.json": {
+      "size": 3110,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.62/index.json": {
+      "size": 3136,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.63/index.json": {
+      "size": 3168,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.64/index.json": {
+      "size": 3198,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.65/index.json": {
+      "size": 3227,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.66/index.json": {
+      "size": 3290,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.67/index.json": {
+      "size": 3316,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.68/index.json": {
+      "size": 3342,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.69/index.json": {
+      "size": 3373,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.7/index.json": {
+      "size": 1240,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.70/index.json": {
+      "size": 3407,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.71/index.json": {
+      "size": 3437,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.72/index.json": {
+      "size": 3464,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.73/index.json": {
+      "size": 3524,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.74/index.json": {
+      "size": 3551,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.75/index.json": {
+      "size": 3571,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.76/index.json": {
+      "size": 3598,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.77/index.json": {
+      "size": 3618,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.78/index.json": {
+      "size": 3641,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.79/index.json": {
+      "size": 3702,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.8/index.json": {
+      "size": 1299,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.80/index.json": {
+      "size": 3729,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.81/index.json": {
+      "size": 3755,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.82/index.json": {
+      "size": 3841,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.83/index.json": {
+      "size": 3866,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.84/index.json": {
+      "size": 3916,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.85/index.json": {
+      "size": 3932,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.86/index.json": {
+      "size": 3961,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.87/index.json": {
+      "size": 4016,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.88/index.json": {
+      "size": 4043,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.89/index.json": {
+      "size": 4062,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.9/index.json": {
+      "size": 1333,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.90/index.json": {
+      "size": 4092,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.91/index.json": {
+      "size": 4160,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.92/index.json": {
+      "size": 4187,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.93/index.json": {
+      "size": 4223,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.94/index.json": {
+      "size": 4372,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.95/index.json": {
+      "size": 4407,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.96/index.json": {
+      "size": 4427,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.97/index.json": {
+      "size": 4660,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.98/index.json": {
+      "size": 4735,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/contracts/0.2.99/index.json": {
+      "size": 4793,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/runtime/runtime.hash.json": {
+      "size": 2912,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/shell/shell-manifest.json": {
+      "size": 50330,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design.artifact.json": {
+      "size": 1502,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/SKILL.md": {
+      "size": 36523,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/app.js": {
+      "size": 6231620,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/capture.js": {
+      "size": 1185829,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/dc-runtime.js": {
+      "size": 233422,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/debug.js": {
+      "size": 30800,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/export.js": {
+      "size": 227817,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/i18n/de-DE.js": {
+      "size": 254302,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/i18n/es-419.js": {
+      "size": 267515,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/i18n/es-ES.js": {
+      "size": 271830,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/i18n/fr-FR.js": {
+      "size": 290846,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/i18n/hi-IN.js": {
+      "size": 475444,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/i18n/id-ID.js": {
+      "size": 204456,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/i18n/it-IT.js": {
+      "size": 275506,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/i18n/ja-JP.js": {
+      "size": 278986,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/i18n/ko-KR.js": {
+      "size": 247899,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/i18n/pt-BR.js": {
+      "size": 263430,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/marks.js": {
+      "size": 150754,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/brand-colors.md": {
+      "size": 2234,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/brand-typography.md": {
+      "size": 1534,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/craft.md": {
+      "size": 16503,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/design-system-components.md": {
+      "size": 14398,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/diagrams.md": {
+      "size": 10770,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/format.md": {
+      "size": 11389,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/google-fonts-families.json": {
+      "size": 26440,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/google-fonts-notices.json": {
+      "size": 60582,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/google-fonts-reserved.json": {
+      "size": 7419,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/make-from-this.md": {
+      "size": 2237,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/print.md": {
+      "size": 5881,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/questions.md": {
+      "size": 4662,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/sections.md": {
+      "size": 1024,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/tables.md": {
+      "size": 2403,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/view-state.md": {
+      "size": 10414,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/reference/what-people-can-do.md": {
+      "size": 6007,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/runtime-text.js": {
+      "size": 264500,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/store.js": {
+      "size": 34341,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/theme.js": {
+      "size": 112127,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/third-party-licenses.js": {
+      "size": 48231,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/thumbnail/thumbnail.json": {
+      "size": 2529,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/tools.js": {
+      "size": 66178,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/video.js": {
+      "size": 383774,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/zoom-edit-1.json": {
+      "size": 8,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/zoom-lock-1.json": {
+      "size": 8,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/artifact-type/zoom-safe-1.json": {
+      "size": 8,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/design/index.html": {
+      "size": 40109,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides.artifact.json": {
+      "size": 1686,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/SKILL.md": {
+      "size": 34944,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/app.js": {
+      "size": 1938581,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/capture.js": {
+      "size": 1303587,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/charts.js": {
+      "size": 42934,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/debug.js": {
+      "size": 31809,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/diagram.js": {
+      "size": 53159,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/editor.js": {
+      "size": 3599783,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/export.js": {
+      "size": 573678,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/flagged.js": {
+      "size": 64650,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/i18n/de-DE.js": {
+      "size": 156525,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/i18n/es-419.js": {
+      "size": 162697,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/i18n/es-ES.js": {
+      "size": 164550,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/i18n/fr-FR.js": {
+      "size": 178763,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/i18n/hi-IN.js": {
+      "size": 295244,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/i18n/id-ID.js": {
+      "size": 129323,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/i18n/it-IT.js": {
+      "size": 164457,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/i18n/ja-JP.js": {
+      "size": 175504,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/i18n/ko-KR.js": {
+      "size": 153119,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/i18n/pt-BR.js": {
+      "size": 159298,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/read-worker.js": {
+      "size": 867696,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/craft.md": {
+      "size": 11804,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/deck-files.md": {
+      "size": 18663,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/diagram-recipes.md": {
+      "size": 13964,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/diagrams.md": {
+      "size": 16696,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/fonts.md": {
+      "size": 15802,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/format.md": {
+      "size": 24157,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/google-fonts-families.json": {
+      "size": 26440,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/google-fonts-notices.json": {
+      "size": 60582,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/google-fonts-reserved.json": {
+      "size": 7419,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/images.md": {
+      "size": 10739,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/layout.md": {
+      "size": 11085,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/live-artifacts.md": {
+      "size": 3489,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/photo-library.md": {
+      "size": 3442,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/questions.md": {
+      "size": 4516,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/styles.md": {
+      "size": 7198,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/view-state.md": {
+      "size": 12630,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/viewer.md": {
+      "size": 4286,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/reference/what-people-can-do.md": {
+      "size": 7074,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/theme.js": {
+      "size": 124472,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/third-party-licenses.js": {
+      "size": 74326,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/thumbnail/thumbnail.json": {
+      "size": 5263,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/video.js": {
+      "size": 398034,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/woff2.js": {
+      "size": 164164,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/zoom-lock-1.json": {
+      "size": 8,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/artifact-type/zoom-safe-1.json": {
+      "size": 8,
+      "unpacked": false
+    },
+    "app.asar:resources/frame/types/slides/index.html": {
+      "size": 49436,
+      "unpacked": false
+    },
+    "app.asar:resources/github-mcp/github-mcp-server.exe": {
+      "size": 26553344,
+      "unpacked": true
+    },
+    "app.asar:resources/i18n/am.json": {
+      "size": 353656,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/bho.json": {
+      "size": 457617,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/bn.json": {
+      "size": 494705,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/da.json": {
+      "size": 231098,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/de-DE.json": {
+      "size": 260779,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/en-US.json": {
+      "size": 210117,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/es-419.json": {
+      "size": 257974,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/es-ES.json": {
+      "size": 261452,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/fi.json": {
+      "size": 252413,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/fil.json": {
+      "size": 254646,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/fr-FR.json": {
+      "size": 285215,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/gu.json": {
+      "size": 468824,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/ha.json": {
+      "size": 240148,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/hi-IN.json": {
+      "size": 486642,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/id-ID.json": {
+      "size": 230135,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/ig.json": {
+      "size": 240204,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/it-IT.json": {
+      "size": 263255,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/ja-JP.json": {
+      "size": 309627,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/kn.json": {
+      "size": 558746,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/ko-KR.json": {
+      "size": 267773,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/ml.json": {
+      "size": 595263,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/mr.json": {
+      "size": 494080,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/nb.json": {
+      "size": 231343,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/nl.json": {
+      "size": 242019,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/ny.json": {
+      "size": 249253,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/om.json": {
+      "size": 257757,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/pt-BR.json": {
+      "size": 256817,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/rn.json": {
+      "size": 241444,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/ru.json": {
+      "size": 410985,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/rw.json": {
+      "size": 238590,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/so.json": {
+      "size": 249575,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/sv.json": {
+      "size": 237519,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/sw.json": {
+      "size": 240037,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/ta.json": {
+      "size": 583433,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/te.json": {
+      "size": 533452,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/th.json": {
+      "size": 467134,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/tr.json": {
+      "size": 256361,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/uk.json": {
+      "size": 412993,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/vi.json": {
+      "size": 278068,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/wo.json": {
+      "size": 215961,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/yo.json": {
+      "size": 288946,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/zh-Hans.json": {
+      "size": 212218,
+      "unpacked": false
+    },
+    "app.asar:resources/i18n/zh-Hant.json": {
+      "size": 217207,
+      "unpacked": false
+    },
+    "app.asar:resources/office365-mcp/msal-node-runtime.node": {
+      "size": 345088,
+      "unpacked": true
+    },
+    "app.asar:resources/office365-mcp/msalruntime.dll": {
+      "size": 3372352,
+      "unpacked": true
+    },
+    "app.asar:resources/office365-mcp/office365-mcp-stdio.mjs": {
+      "size": 7491649,
+      "unpacked": false
+    },
+    "app.asar:resources/office365-mcp/pdf.worker.mjs": {
+      "size": 1089813,
+      "unpacked": false
+    },
+    "app.asar:resources/office365-mcp/pdfExtractorProcess.mjs": {
+      "size": 466960,
+      "unpacked": false
+    }
+  },
+  "native_pe_imports": {
+    "app/resources/app.asar.unpacked/node_modules/@ant/claude-native/claude-native-binding.node": {
+      "advapi32.dll": [
+        "CloseServiceHandle",
+        "ConvertSidToStringSidW",
+        "ConvertStringSecurityDescriptorToSecurityDescriptorW",
+        "CreateProcessAsUserW",
+        "CreateRestrictedToken",
+        "EqualSid",
+        "GetKernelObjectSecurity",
+        "GetLengthSid",
+        "GetSecurityDescriptorControl",
+        "GetSecurityDescriptorDacl",
+        "GetSecurityInfo",
+        "GetSidSubAuthority",
+        "GetSidSubAuthorityCount",
+        "GetTokenInformation",
+        "IsWellKnownSid",
+        "OpenProcessToken",
+        "OpenSCManagerW",
+        "OpenServiceW",
+        "QueryServiceStatus",
+        "RegCloseKey",
+        "RegCreateKeyExW",
+        "RegDeleteKeyValueW",
+        "RegDeleteKeyW",
+        "RegEnumKeyExW",
+        "RegEnumValueW",
+        "RegGetValueW",
+        "RegOpenKeyExW",
+        "RegQueryValueExW",
+        "RegSetValueExW",
+        "SetSecurityInfo",
+        "StartServiceW"
+      ],
+      "api-ms-win-core-synch-l1-2-0.dll": [
+        "WaitOnAddress",
+        "WakeByAddressAll",
+        "WakeByAddressSingle"
+      ],
+      "api-ms-win-core-winrt-error-l1-1-0.dll": [
+        "RoOriginateErrorW"
+      ],
+      "api-ms-win-core-winrt-l1-1-0.dll": [
+        "RoGetActivationFactory"
+      ],
+      "api-ms-win-shcore-scaling-l1-1-1.dll": [
+        "GetDpiForMonitor",
+        "SetProcessDpiAwareness"
+      ],
+      "bcryptprimitives.dll": [
+        "ProcessPrng"
+      ],
+      "crypt32.dll": [
+        "CertCloseStore",
+        "CertEnumCertificatesInStore",
+        "CertFreeCertificateChain",
+        "CertGetCertificateChain",
+        "CertGetNameStringW",
+        "CertNameToStrW",
+        "CertOpenStore",
+        "CertVerifyCertificateChainPolicy",
+        "CryptProtectData",
+        "CryptUnprotectData"
+      ],
+      "dwmapi.dll": [
+        "DwmFlush",
+        "DwmGetWindowAttribute",
+        "DwmSetWindowAttribute"
+      ],
+      "gdi32.dll": [
+        "BitBlt",
+        "CreateCompatibleDC",
+        "CreateDIBSection",
+        "DeleteDC",
+        "DeleteObject",
+        "GdiFlush",
+        "GetDIBits",
+        "GetObjectW",
+        "ResetDCW",
+        "SelectObject"
+      ],
+      "iphlpapi.dll": [
+        "ConvertInterfaceIndexToLuid",
+        "FreeMibTable",
+        "GetBestInterface",
+        "GetExtendedTcpTable",
+        "GetIfTable2Ex",
+        "GetIpInterfaceTable",
+        "GetUnicastIpAddressTable"
+      ],
+      "kernel32.dll": [
+        "DeleteCriticalSection",
+        "EnterCriticalSection",
+        "InitializeConditionVariable",
+        "InitializeCriticalSection",
+        "LeaveCriticalSection",
+        "SleepConditionVariableCS",
+        "WakeAllConditionVariable",
+        "WakeConditionVariable"
+      ],
+      "mpr.dll": [
+        "WNetCloseEnum",
+        "WNetEnumResourceW",
+        "WNetOpenEnumW"
+      ],
+      "ncrypt.dll": [
+        "NCryptCreatePersistedKey",
+        "NCryptExportKey",
+        "NCryptFinalizeKey",
+        "NCryptFreeObject",
+        "NCryptGetProperty",
+        "NCryptOpenKey",
+        "NCryptOpenStorageProvider",
+        "NCryptSignHash"
+      ],
+      "ntdll.dll": [
+        "NtCreateFile",
+        "NtCreateNamedPipeFile",
+        "NtOpenEvent",
+        "NtOpenFile",
+        "NtQueryDirectoryFile",
+        "NtQueryInformationFile",
+        "NtQueryInformationProcess",
+        "NtQueryInformationThread",
+        "NtQuerySystemInformation",
+        "NtQueryVolumeInformationFile",
+        "NtReadFile",
+        "NtSetInformationFile",
+        "NtSetInformationProcess",
+        "NtWriteFile",
+        "RtlCaptureContext",
+        "RtlGetVersion",
+        "RtlLookupFunctionEntry",
+        "RtlNtStatusToDosError",
+        "RtlPcToFileHeader",
+        "RtlUnwindEx",
+        "RtlVirtualUnwind"
+      ],
+      "ole32.dll": [
+        "CoAllowSetForegroundWindow",
+        "CoCreateFreeThreadedMarshaler",
+        "CoCreateInstance",
+        "CoIncrementMTAUsage",
+        "CoInitializeEx",
+        "CoRegisterClassObject",
+        "CoTaskMemFree",
+        "CoUninitialize",
+        "PropVariantClear",
+        "RoGetAgileReference"
+      ],
+      "oleaut32.dll": [
+        "GetErrorInfo",
+        "SafeArrayDestroy",
+        "SetErrorInfo",
+        "SysAllocStringLen",
+        "SysFreeString",
+        "SysStringLen",
+        "VariantClear"
+      ],
+      "powrprof.dll": [
+        "GetPwrCapabilities",
+        "PowerGetActiveScheme",
+        "PowerReadACValueIndex",
+        "PowerReadDCValueIndex"
+      ],
+      "propsys.dll": [
+        "PropVariantChangeType",
+        "PropVariantToBSTR",
+        "VariantToBoolean",
+        "VariantToInt32",
+        "VariantToPropVariant"
+      ],
+      "shell32.dll": [
+        "ExtractIconExW",
+        "GetCurrentProcessExplicitAppUserModelID",
+        "SHCreateItemFromParsingName",
+        "SHGetKnownFolderItem",
+        "SHGetKnownFolderPath",
+        "ShellExecuteExW"
+      ],
+      "shlwapi.dll": [
+        "AssocCreate",
+        "AssocQueryStringW",
+        "PathFindExtensionW",
+        "SHStrDupW"
+      ],
+      "user32.dll": [
+        "AllowSetForegroundWindow",
+        "AreDpiAwarenessContextsEqual",
+        "AttachThreadInput",
+        "CallNextHookEx",
+        "CallWindowProcW",
+        "ChildWindowFromPointEx",
+        "ClientToScreen",
+        "CloseDesktop",
+        "CreateWindowExW",
+        "DefWindowProcW",
+        "DestroyIcon",
+        "DestroyWindow",
+        "DispatchMessageW",
+        "EnableWindow",
+        "EnumChildWindows",
+        "EnumDisplayMonitors",
+        "EnumThreadWindows",
+        "EnumWindows",
+        "FindWindowExW",
+        "FindWindowW",
+        "FlashWindowEx",
+        "GetAncestor",
+        "GetAsyncKeyState",
+        "GetAwarenessFromDpiAwarenessContext",
+        "GetClassLongPtrW",
+        "GetClassNameW",
+        "GetClientRect",
+        "GetCurrentInputMessageSource",
+        "GetCursorPos",
+        "GetDC",
+        "GetDlgCtrlID",
+        "GetDlgItem",
+        "GetDoubleClickTime",
+        "GetDpiForWindow",
+        "GetForegroundWindow",
+        "GetGUIThreadInfo",
+        "GetIconInfo",
+        "GetKeyState",
+        "GetKeyboardLayout",
+        "GetKeyboardState",
+        "GetLastActivePopup",
+        "GetLastInputInfo",
+        "GetMenu",
+        "GetMenuInfo",
+        "GetMenuItemCount",
+        "GetMenuItemInfoW",
+        "GetMessageTime",
+        "GetMessageW",
+        "GetMonitorInfoW",
+        "GetParent",
+        "GetQueueStatus",
+        "GetShellWindow",
+        "GetSystemMetrics",
+        "GetThreadDpiAwarenessContext",
+        "GetTopWindow",
+        "GetWindow",
+        "GetWindowDisplayAffinity",
+        "GetWindowDpiAwarenessContext",
+        "GetWindowLongPtrW",
+        "GetWindowLongW",
+        "GetWindowPlacement",
+        "GetWindowRect",
+        "GetWindowTextLengthW",
+        "GetWindowTextW",
+        "GetWindowThreadProcessId",
+        "InSendMessage",
+        "InternalGetWindowText",
+        "IsChild",
+        "IsHungAppWindow",
+        "IsIconic",
+        "IsWindow",
+        "IsWindowEnabled",
+        "IsWindowVisible",
+        "KillTimer",
+        "LoadStringW",
+        "LockSetForegroundWindow",
+        "LockWorkStation",
+        "MapVirtualKeyExW",
+        "MapVirtualKeyW",
+        "MonitorFromPoint",
+        "MonitorFromRect",
+        "MonitorFromWindow",
+        "NotifyWinEvent",
+        "OpenInputDesktop",
+        "PeekMessageW",
+        "PhysicalToLogicalPointForPerMonitorDPI",
+        "PostMessageW",
+        "PostQuitMessage",
+        "PostThreadMessageW",
+        "PrintWindow",
+        "RealChildWindowFromPoint",
+        "RedrawWindow",
+        "RegisterClassW",
+        "RegisterHotKey",
+        "ReleaseDC",
+        "ScreenToClient",
+        "SendInput",
+        "SendMessageTimeoutW",
+        "SendMessageW",
+        "SetActiveWindow",
+        "SetFocus",
+        "SetForegroundWindow",
+        "SetKeyboardState",
+        "SetMessageExtraInfo",
+        "SetThreadDpiAwarenessContext",
+        "SetTimer",
+        "SetWinEventHook",
+        "SetWindowDisplayAffinity",
+        "SetWindowLongPtrW",
+        "SetWindowLongW",
+        "SetWindowPlacement",
+        "SetWindowPos",
+        "SetWindowTextW",
+        "SetWindowsHookExW",
+        "ShowWindow",
+        "SystemParametersInfoW",
+        "ToUnicode",
+        "ToUnicodeEx",
+        "TranslateMessage",
+        "UnhookWinEvent",
+        "UnhookWindowsHookEx",
+        "UnregisterHotKey",
+        "UpdateLayeredWindow",
+        "VkKeyScanExW",
+        "WindowFromPhysicalPoint",
+        "WindowFromPoint"
+      ],
+      "userenv.dll": [
+        "CreateEnvironmentBlock",
+        "DestroyEnvironmentBlock"
+      ],
+      "wevtapi.dll": [
+        "EvtClose",
+        "EvtNext",
+        "EvtQuery",
+        "EvtRender"
+      ],
+      "wintrust.dll": [
+        "WTHelperGetProvCertFromChain",
+        "WTHelperGetProvSignerFromChain",
+        "WTHelperProvDataFromStateData",
+        "WinVerifyTrust"
+      ],
+      "wtsapi32.dll": [
+        "WTSFreeMemory",
+        "WTSQuerySessionInformationW",
+        "WTSRegisterSessionNotification",
+        "WTSUnRegisterSessionNotification"
+      ]
+    },
+    "app/resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/conpty.node": {
+      "kernel32.dll": [
+        "AcquireSRWLockExclusive",
+        "CloseHandle",
+        "ConnectNamedPipe",
+        "CreateFileW",
+        "CreateNamedPipeW",
+        "CreateProcessW",
+        "CreateThread",
+        "DecodePointer",
+        "DeleteCriticalSection",
+        "DeleteProcThreadAttributeList",
+        "EncodePointer",
+        "EnterCriticalSection",
+        "EnumSystemLocalesW",
+        "ExitProcess",
+        "ExitThread",
+        "FindClose",
+        "FindFirstFileExW",
+        "FindNextFileW",
+        "FlsAlloc",
+        "FlsFree",
+        "FlsGetValue",
+        "FlsSetValue",
+        "FlushFileBuffers",
+        "FreeEnvironmentStringsW",
+        "FreeLibrary",
+        "FreeLibraryAndExitThread",
+        "GetACP",
+        "GetCPInfo",
+        "GetCommandLineA",
+        "GetCommandLineW",
+        "GetConsoleMode",
+        "GetConsoleOutputCP",
+        "GetCurrentProcess",
+        "GetCurrentProcessId",
+        "GetCurrentThreadId",
+        "GetEnvironmentStringsW",
+        "GetEnvironmentVariableW",
+        "GetExitCodeProcess",
+        "GetExitCodeThread",
+        "GetFileAttributesW",
+        "GetFileType",
+        "GetLastError",
+        "GetLocaleInfoW",
+        "GetModuleFileNameW",
+        "GetModuleHandleA",
+        "GetModuleHandleExW",
+        "GetModuleHandleW",
+        "GetOEMCP",
+        "GetProcAddress",
+        "GetProcessHeap",
+        "GetStartupInfoW",
+        "GetStdHandle",
+        "GetStringTypeW",
+        "GetSystemInfo",
+        "GetSystemTimeAsFileTime",
+        "GetUserDefaultLCID",
+        "HeapAlloc",
+        "HeapFree",
+        "HeapReAlloc",
+        "HeapSize",
+        "InitializeCriticalSectionAndSpinCount",
+        "InitializeCriticalSectionEx",
+        "InitializeProcThreadAttributeList",
+        "InitializeSListHead",
+        "InterlockedFlushSList",
+        "IsDebuggerPresent",
+        "IsProcessorFeaturePresent",
+        "IsValidCodePage",
+        "IsValidLocale",
+        "LCMapStringEx",
+        "LCMapStringW",
+        "LeaveCriticalSection",
+        "LoadLibraryExA",
+        "LoadLibraryExW",
+        "LoadLibraryW",
+        "MultiByteToWideChar",
+        "QueryPerformanceCounter",
+        "RaiseException",
+        "ReleaseSRWLockExclusive",
+        "RtlCaptureContext",
+        "RtlLookupFunctionEntry",
+        "RtlPcToFileHeader",
+        "RtlUnwindEx",
+        "RtlVirtualUnwind",
+        "SetConsoleCtrlHandler",
+        "SetFilePointerEx",
+        "SetLastError",
+        "SetStdHandle",
+        "SetUnhandledExceptionFilter",
+        "TerminateProcess",
+        "TlsAlloc",
+        "TlsFree",
+        "TlsGetValue",
+        "TlsSetValue",
+        "TryAcquireSRWLockExclusive",
+        "UnhandledExceptionFilter",
+        "UpdateProcThreadAttribute",
+        "VirtualProtect",
+        "VirtualQuery",
+        "WaitForSingleObject",
+        "WaitForSingleObjectEx",
+        "WakeAllConditionVariable",
+        "WideCharToMultiByte",
+        "WriteConsoleW",
+        "WriteFile"
+      ],
+      "shlwapi.dll": [
+        "PathCombineW",
+        "PathIsRelativeW",
+        "PathRemoveFileSpecW"
+      ]
+    },
+    "app/resources/app.asar.unpacked/node_modules/node-pty/prebuilds/win32-x64/conpty_console_list.node": {
+      "kernel32.dll": [
+        "AttachConsole",
+        "CloseHandle",
+        "CreateFileW",
+        "DeleteCriticalSection",
+        "EncodePointer",
+        "EnterCriticalSection",
+        "ExitProcess",
+        "FindClose",
+        "FindFirstFileExW",
+        "FindNextFileW",
+        "FlsAlloc",
+        "FlsFree",
+        "FlsGetValue",
+        "FlsSetValue",
+        "FlushFileBuffers",
+        "FreeConsole",
+        "FreeEnvironmentStringsW",
+        "FreeLibrary",
+        "GetACP",
+        "GetCPInfo",
+        "GetCommandLineA",
+        "GetCommandLineW",
+        "GetConsoleMode",
+        "GetConsoleOutputCP",
+        "GetConsoleProcessList",
+        "GetCurrentProcess",
+        "GetCurrentProcessId",
+        "GetCurrentThreadId",
+        "GetEnvironmentStringsW",
+        "GetFileType",
+        "GetLastError",
+        "GetModuleFileNameW",
+        "GetModuleHandleA",
+        "GetModuleHandleExW",
+        "GetModuleHandleW",
+        "GetOEMCP",
+        "GetProcAddress",
+        "GetProcessHeap",
+        "GetStartupInfoW",
+        "GetStdHandle",
+        "GetStringTypeW",
+        "GetSystemInfo",
+        "GetSystemTimeAsFileTime",
+        "HeapAlloc",
+        "HeapFree",
+        "HeapReAlloc",
+        "HeapSize",
+        "InitializeCriticalSectionAndSpinCount",
+        "InitializeCriticalSectionEx",
+        "InitializeSListHead",
+        "InterlockedFlushSList",
+        "IsDebuggerPresent",
+        "IsProcessorFeaturePresent",
+        "IsValidCodePage",
+        "LCMapStringW",
+        "LeaveCriticalSection",
+        "LoadLibraryExA",
+        "LoadLibraryExW",
+        "MultiByteToWideChar",
+        "QueryPerformanceCounter",
+        "RaiseException",
+        "RtlCaptureContext",
+        "RtlLookupFunctionEntry",
+        "RtlPcToFileHeader",
+        "RtlUnwindEx",
+        "RtlVirtualUnwind",
+        "SetFilePointerEx",
+        "SetLastError",
+        "SetStdHandle",
+        "SetUnhandledExceptionFilter",
+        "TerminateProcess",
+        "TlsAlloc",
+        "TlsFree",
+        "TlsGetValue",
+        "TlsSetValue",
+        "UnhandledExceptionFilter",
+        "VirtualProtect",
+        "VirtualQuery",
+        "WideCharToMultiByte",
+        "WriteConsoleW",
+        "WriteFile"
+      ]
+    },
+    "app/resources/app.asar.unpacked/resources/office365-mcp/msal-node-runtime.node": {
+      "kernel32.dll": [
+        "AcquireSRWLockExclusive",
+        "CloseHandle",
+        "CreateFileW",
+        "DeleteCriticalSection",
+        "EncodePointer",
+        "EnterCriticalSection",
+        "ExitProcess",
+        "FindClose",
+        "FindFirstFileExW",
+        "FindNextFileW",
+        "FlsAlloc",
+        "FlsFree",
+        "FlsGetValue",
+        "FlsSetValue",
+        "FlushFileBuffers",
+        "FormatMessageA",
+        "FreeEnvironmentStringsW",
+        "FreeLibrary",
+        "GetACP",
+        "GetCPInfo",
+        "GetCommandLineA",
+        "GetCommandLineW",
+        "GetConsoleMode",
+        "GetConsoleOutputCP",
+        "GetCurrentProcess",
+        "GetCurrentProcessId",
+        "GetCurrentThreadId",
+        "GetEnvironmentStringsW",
+        "GetFileType",
+        "GetLastError",
+        "GetLocaleInfoEx",
+        "GetModuleFileNameW",
+        "GetModuleHandleA",
+        "GetModuleHandleExW",
+        "GetModuleHandleW",
+        "GetOEMCP",
+        "GetProcAddress",
+        "GetProcessHeap",
+        "GetStartupInfoW",
+        "GetStdHandle",
+        "GetStringTypeW",
+        "GetSystemInfo",
+        "GetSystemTimeAsFileTime",
+        "HeapAlloc",
+        "HeapFree",
+        "HeapReAlloc",
+        "HeapSize",
+        "InitializeCriticalSectionAndSpinCount",
+        "InitializeSListHead",
+        "InterlockedFlushSList",
+        "IsDebuggerPresent",
+        "IsProcessorFeaturePresent",
+        "IsValidCodePage",
+        "LCMapStringW",
+        "LeaveCriticalSection",
+        "LoadLibraryExA",
+        "LoadLibraryExW",
+        "LocalFree",
+        "MultiByteToWideChar",
+        "QueryPerformanceCounter",
+        "RaiseException",
+        "ReleaseSRWLockExclusive",
+        "RtlCaptureContext",
+        "RtlLookupFunctionEntry",
+        "RtlPcToFileHeader",
+        "RtlUnwindEx",
+        "RtlVirtualUnwind",
+        "SetFilePointerEx",
+        "SetLastError",
+        "SetStdHandle",
+        "SetUnhandledExceptionFilter",
+        "SleepConditionVariableSRW",
+        "TerminateProcess",
+        "TlsAlloc",
+        "TlsFree",
+        "TlsGetValue",
+        "TlsSetValue",
+        "UnhandledExceptionFilter",
+        "VirtualProtect",
+        "VirtualQuery",
+        "WakeAllConditionVariable",
+        "WideCharToMultiByte",
+        "WriteConsoleW",
+        "WriteFile"
+      ],
+      "msalruntime.dll": [
+        "ordinal:1",
+        "ordinal:10",
+        "ordinal:11",
+        "ordinal:12",
+        "ordinal:13",
+        "ordinal:14",
+        "ordinal:15",
+        "ordinal:16",
+        "ordinal:17",
+        "ordinal:18",
+        "ordinal:19",
+        "ordinal:2",
+        "ordinal:20",
+        "ordinal:21",
+        "ordinal:22",
+        "ordinal:23",
+        "ordinal:24",
+        "ordinal:25",
+        "ordinal:26",
+        "ordinal:27",
+        "ordinal:28",
+        "ordinal:29",
+        "ordinal:3",
+        "ordinal:30",
+        "ordinal:31",
+        "ordinal:32",
+        "ordinal:33",
+        "ordinal:34",
+        "ordinal:35",
+        "ordinal:36",
+        "ordinal:37",
+        "ordinal:38",
+        "ordinal:39",
+        "ordinal:4",
+        "ordinal:40",
+        "ordinal:41",
+        "ordinal:42",
+        "ordinal:43",
+        "ordinal:44",
+        "ordinal:45",
+        "ordinal:46",
+        "ordinal:47",
+        "ordinal:48",
+        "ordinal:49",
+        "ordinal:5",
+        "ordinal:50",
+        "ordinal:51",
+        "ordinal:52",
+        "ordinal:53",
+        "ordinal:54",
+        "ordinal:55",
+        "ordinal:56",
+        "ordinal:57",
+        "ordinal:58",
+        "ordinal:59",
+        "ordinal:6",
+        "ordinal:60",
+        "ordinal:61",
+        "ordinal:62",
+        "ordinal:63",
+        "ordinal:64",
+        "ordinal:7",
+        "ordinal:8",
+        "ordinal:9"
+      ],
+      "user32.dll": [
+        "GetAncestor",
+        "GetDesktopWindow",
+        "IsWindow"
+      ]
+    }
+  },
+  "api_endpoints": [
+    "/api/account",
+    "/api/account/claude_code_desktop/session_deletions",
+    "/api/account/cowork/session_deletions",
+    "/api/account/settings",
+    "/api/account_avatar_image",
+    "/api/account_profile",
+    "/api/auth/exchange_nonce_for_code",
+    "/api/auth/logout",
+    "/api/auth/logout/all-sessions",
+    "/api/auth/logout/session",
+    "/api/auth/session_reattest/webauthn/challenge",
+    "/api/auth/sessions/list-active",
+    "/api/auth/step_up/webauthn/credentials/challenge",
+    "/api/auth/verify_magic_link",
+    "/api/bootstrap",
+    "/api/bootstrap/{*}/app_start",
+    "/api/challenge_redirect",
+    "/api/claude_cli/bootstrap",
+    "/api/claude_code/organizations/{*}/permission_mode_policy",
+    "/api/claude_code/organizations/{*}/user_settings",
+    "/api/claude_code/policy_limits",
+    "/api/desktop",
+    "/api/desktop/features",
+    "/api/desktop/linux",
+    "/api/desktop/session-host/license",
+    "/api/event_logging",
+    "/api/event_logging/v2/batch",
+    "/api/frame",
+    "/api/frame/access/{*}",
+    "/api/frame/artifacts",
+    "/api/frame/blob/{*}/list",
+    "/api/frame/blob/{*}/upload",
+    "/api/frame/blob/{*}/{*}/delete",
+    "/api/frame/comments/{*}",
+    "/api/frame/comments/{*}/{*}/{*}",
+    "/api/frame/db/{*}/call",
+    "/api/frame/duplicate/{*}",
+    "/api/frame/favorite/{*}",
+    "/api/frame/mcp/call",
+    "/api/frame/mcp/servers",
+    "/api/frame/perm",
+    "/api/frame/retitle/{*}",
+    "/api/frame/sample/call",
+    "/api/frame/self/{*}",
+    "/api/frame/sync",
+    "/api/frame/types",
+    "/api/frame/{*}",
+    "/api/github/organizations/{*}/generate_pr_content",
+    "/api/github/organizations/{*}/github/{*}/{*}/branches",
+    "/api/github/organizations/{*}/github_create_pr",
+    "/api/landfill/desktop",
+    "/api/lti",
+    "/api/oauth/local_pairing/attest",
+    "/api/oauth/local_pairing/jwks.json",
+    "/api/organizations",
+    "/api/organizations/{*}",
+    "/api/organizations/{*}/admin_requests",
+    "/api/organizations/{*}/admin_requests/enable_connector",
+    "/api/organizations/{*}/artifact-versions/by-artifact/{*}",
+    "/api/organizations/{*}/artifacts/share_from_content",
+    "/api/organizations/{*}/chat_conversations/{*}",
+    "/api/organizations/{*}/chat_conversations/{*}/research_reports/share",
+    "/api/organizations/{*}/conversations/{*}/wiggle/upload-file",
+    "/api/organizations/{*}/cowork/devices",
+    "/api/organizations/{*}/cowork/onboarding/start",
+    "/api/organizations/{*}/cowork/remote_devices",
+    "/api/organizations/{*}/cowork/remote_devices/{*}",
+    "/api/organizations/{*}/cowork/sessions",
+    "/api/organizations/{*}/cowork/sessions/{*}/feedback",
+    "/api/organizations/{*}/cowork_settings",
+    "/api/organizations/{*}/desktop_chat_imports/chats",
+    "/api/organizations/{*}/dust/translate_card",
+    "/api/organizations/{*}/experiences/track",
+    "/api/organizations/{*}/files/{*}/contents",
+    "/api/organizations/{*}/grantable_share_groups",
+    "/api/organizations/{*}/icon",
+    "/api/organizations/{*}/melange/edit",
+    "/api/organizations/{*}/melange/sensitive_cleanup",
+    "/api/organizations/{*}/members/display_info",
+    "/api/organizations/{*}/members_v2",
+    "/api/organizations/{*}/memory/settings",
+    "/api/organizations/{*}/model_selector/{*}",
+    "/api/organizations/{*}/model_selector_state/{*}",
+    "/api/organizations/{*}/notification/preferences",
+    "/api/organizations/{*}/projects",
+    "/api/organizations/{*}/projects/{*}",
+    "/api/organizations/{*}/projects/{*}{*}",
+    "/api/organizations/{*}/settings_carry_over",
+    "/api/organizations/{*}/skills",
+    "/api/organizations/{*}/skills/delete-skill",
+    "/api/organizations/{*}/skills/upload-skill",
+    "/api/organizations/{*}/sync/github",
+    "/api/v2/rum",
+    "/api/web/url_hash_check/browser_extension",
+    "/api/ws/speech_to_text/voice_stream",
+    "/api/ws/voice/call"
+  ],
+  "fingerprint_hits": {
+    "probe_machine_guid": [
+      ".vite/build/index.chunk-emuwrh3u.js (SOFTWARE\\\\Microsoft\\\\Cryptography)"
+    ]
+  }
+}

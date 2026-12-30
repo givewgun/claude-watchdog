@@ -28,15 +28,37 @@ cd claude-watchdog
 python watchdog.py --self-test
 
 # 2. Scan your current Claude Desktop build and inspect reports\LATEST.md
+#    (Optionally compare against a shipped reference baseline instead of trusting day-one local state:
+#     python watchdog.py --baseline 20.10192.1.0)
 python watchdog.py --force
 
-# 3. Once reviewed, save your current build + runtime state as the clean baseline
+# 3. Once reviewed, save your current build + runtime state as your local baseline
 python watchdog.py --approve
 
 # 4. Register the silent background Scheduled Task (windowless via pythonw.exe)
 #    Triggers on Claude AppX Event ID 400 updates + logon + every 15 minutes
 powershell -ExecutionPolicy Bypass -File install-task.ps1
 ```
+
+## Optional Reference Baselines
+
+By default, the watchdog diffs future updates against whatever build you approve on your own machine (`data/baseline.json`). If you want to audit your machine against a specific known-clean reference version (or save/share your own sanitized version snapshot without personal paths or `Claude-Data` files):
+
+```powershell
+# List shipped/local reference baselines in baselines/
+python watchdog.py --list-baselines
+
+# Compare your currently installed Claude build against a chosen reference version
+python watchdog.py --baseline 20.10192.1.0
+
+# Or compare against any custom baseline JSON file
+python watchdog.py --baseline path\to\my-reference.json
+
+# Export a sanitized reference baseline of your currently installed Claude version
+python watchdog.py --export-baseline
+```
+
+Comparing with `--baseline` is read-only against your local baseline (it will not overwrite `data/baseline.json` unless you also pass `--approve`).
 
 ## Start / Run Now
 
